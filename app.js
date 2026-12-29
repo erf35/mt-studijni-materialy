@@ -14,6 +14,9 @@
     progress: loadProgress(),
     exam: null, // active mock exam session
     quizFilter: "all", // all | PDF | PPTX | chytak
+    quizShuffled: true,
+    quizOrder: {}, // topicId -> [qId, ...]
+    quizOptionOrder: {}, // qId -> [origIdx0, origIdx1, ...]
     oqMode: "single", // single | preview
     oqIndex: 0,
     oqShowHint: false,
@@ -431,6 +434,34 @@
       .replace(/,/g, ".");
   }
 
+  function shuffleArray(arr) {
+    const out = [...arr];
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  function getOptionOrder(q, orderMap) {
+    const map = orderMap || state.quizOptionOrder;
+    if (q.type !== "mcq" || !Array.isArray(q.options)) return [];
+    const cur = map[q.id];
+    if (Array.isArray(cur) && cur.length === q.options.length) return cur;
+    const perm = shuffleArray(q.options.map((_, i) => i));
+    map[q.id] = perm;
+    return perm;
+  }
+
+  function getTopicQuizOrder(topic) {
+    const ids = topic.quiz.map((q) => q.id);
+    const cur = state.quizOrder[topic.id];
+    if (Array.isArray(cur) && cur.length === ids.length) return cur;
+    const perm = shuffleArray(ids);
+    state.quizOrder[topic.id] = perm;
+    return perm;
+  }
+
   function getAllQuizItems() {
     const out = [];
     for (const t of TOPICS) {
@@ -566,7 +597,8 @@
       state.quizFilter = "all";
     }
     if (view === "mistakes") {
-      state.mistakesQueue = [...state.progress.mistakes];
+      state.mistakesQueue = shuffleArray([...state.progress.mistakes]);
+      state.mistakesQueue.forEach((id) => delete state.quizOptionOrder[id]);
       state.mistakesIndex = 0;
       state.mistakesResults = {};
     }
@@ -940,23 +972,25 @@
     `;
   }
 
-  function renderQuizQuestionCard(q, idx, mode, answerRecord) {
+  function renderQuizQuestionCard(q, idx, mode, answerRecord, optionOrderMap) {
     const letters = ["A", "B", "C", "D"];
     const answered = Boolean(answerRecord);
     let body = "";
 
     if (q.type === "mcq") {
+      const order = getOptionOrder(q, optionOrderMap || state.quizOptionOrder);
       body = `<div class="quiz-options">
-        ${q.options.map((opt, oi) => {
+        ${order.map((origIdx, dispIdx) => {
+          const opt = q.options[origIdx];
           let cls = "quiz-opt";
           if (answered) {
-            if (oi === q.correct) cls += " correct";
-            else if (answerRecord.userAnswer === oi && oi !== q.correct) cls += " wrong";
-          } else if (mode === "exam" && answerRecord?.pending === oi) {
+            if (origIdx === q.correct) cls += " correct";
+            else if (!answerRecord.ok && answerRecord.userAnswer === origIdx) cls += " wrong";
+          } else if (mode === "exam" && answerRecord?.pending === origIdx) {
             cls += " selected";
           }
-          return `<button type="button" class="${cls}" data-quiz-id="${escapeHtml(q.id)}" data-opt="${oi}" ${answered && mode !== "exam" ? "disabled" : ""}>
-            <span class="opt-letter">${letters[oi] || oi + 1}</span>
+          return `<button type="button" class="${cls}" data-quiz-id="${escapeHtml(q.id)}" data-opt="${origIdx}" ${answered && mode !== "exam" ? "disabled" : ""}>
+            <span class="opt-letter">${letters[dispIdx] || dispIdx + 1}</span>
             <span>${renderRich(opt)}</span>
           </button>`;
         }).join("")}
@@ -1009,7 +1043,17 @@
   }
 
   function getFilteredQuiz(topic) {
-    return topic.quiz.filter((q) => {
+    let baseList = topic.quiz;
+    if (state.quizShuffled) {
+      const byId = new Map(topic.quiz.map((q) => [q.id, q]));
+      const ordered = getTopicQuizOrder(topic).map((id) => byId.get(id)).filter(Boolean);
+      const seen = new Set(ordered.map((q) => q.id));
+      for (const q of topic.quiz) {
+        if (!seen.has(q.id)) ordered.push(q);
+      }
+      baseList = ordered;
+    }
+    return baseList.filter((q) => {
       if (state.quizFilter === "PDF") return (q.source || "PDF") === "PDF";
       if (state.quizFilter === "PPTX") return q.source === "PPTX";
       if (state.quizFilter === "chytak") return q.difficulty === "chytak";
@@ -1035,6 +1079,7 @@
           <button type="button" class="btn btn-sm ${state.quizFilter === "all" ? "btn-primary" : ""}" data-qfilter="all">Vše (${topic.quiz.length})</button>
           <button type="button" class="btn btn-sm ${state.quizFilter === "chytak" ? "btn-primary" : ""}" data-qfilter="chytak">🔥 Jen chytáky</button>
           ${topic.pptSupplement ? `<button type="button" class="btn btn-sm ${state.quizFilter === "PPTX" ? "btn-primary" : ""}" data-qfilter="PPTX">🔬 Jen z PPTX</button>` : ""}
+          <button type="button" class="btn btn-sm ${state.quizShuffled ? "btn-primary" : ""}" id="toggleQuizShuffle" title="Přepnout náhodné / původní pořadí otázek">🔀 ${state.quizShuffled ? "Zamícháno" : "Původní pořadí"}</button>
         </div>
         <div style="display:flex;align-items:center;gap:.65rem;">
           <span style="font-size:.86rem;color:var(--text-muted);">Skóre: <strong>${st.correct} / ${st.total}</strong> (${st.pct} %)</span>
@@ -1186,7 +1231,7 @@
             <button type="button" class="btn" id="examGoMistakes">🔁 Procvičit chyby (${state.progress.mistakes.length})</button>
           </div>
         </section>
-        ${ex.questions.map((q, i) => renderQuizQuestionCard(q, i, "exam-review", ex.results[q.id])).join("")}
+        ${ex.questions.map((q, i) => renderQuizQuestionCard(q, i, "exam-review", ex.results[q.id], ex.optionOrder)).join("")}
       `;
     }
 
@@ -1214,7 +1259,7 @@
         }).join("")}
       </div>
 
-      ${renderExamQuestionCard(curQ, ex.currentIndex, ex.draft[curQ.id])}
+      ${renderExamQuestionCard(curQ, ex.currentIndex, ex.draft[curQ.id], ex.optionOrder)}
 
       <div class="step-nav-footer" style="border-top:none;padding-top:.2rem;margin-top:.2rem;">
         <button type="button" class="btn" id="examPrevBtn" ${ex.currentIndex === 0 ? "disabled" : ""}>← Předchozí</button>
@@ -1226,14 +1271,15 @@
     `;
   }
 
-  function renderExamQuestionCard(q, idx, draftVal) {
+  function renderExamQuestionCard(q, idx, draftVal, optionOrderMap) {
     const letters = ["A", "B", "C", "D"];
     let body = "";
     if (q.type === "mcq") {
+      const order = getOptionOrder(q, optionOrderMap);
       body = `<div class="quiz-options">
-        ${q.options.map((opt, oi) => `
-          <button type="button" class="quiz-opt ${draftVal === oi ? "selected" : ""}" data-exam-q="${escapeHtml(q.id)}" data-exam-opt="${oi}">
-            <span class="opt-letter">${letters[oi]}</span><span>${renderRich(opt)}</span>
+        ${order.map((origIdx, dispIdx) => `
+          <button type="button" class="quiz-opt ${draftVal === origIdx ? "selected" : ""}" data-exam-q="${escapeHtml(q.id)}" data-exam-opt="${origIdx}">
+            <span class="opt-letter">${letters[dispIdx] || dispIdx + 1}</span><span>${renderRich(q.options[origIdx])}</span>
           </button>`).join("")}
       </div>`;
     } else if (q.type === "tf") {
@@ -1671,10 +1717,22 @@
         return;
       }
 
+      if (e.target.id === "toggleQuizShuffle") {
+        state.quizShuffled = !state.quizShuffled;
+        if (state.quizShuffled) delete state.quizOrder[state.topicId];
+        state.quizIndex = 0;
+        renderMain();
+        return;
+      }
+
       if (e.target.id === "resetTopicQuiz" || e.target.id === "resetTopicQuizDone") {
         const topic = TOPICS.find((x) => x.id === state.topicId);
         if (topic) {
-          topic.quiz.forEach((q) => delete state.progress.answered[q.id]);
+          topic.quiz.forEach((q) => {
+            delete state.progress.answered[q.id];
+            delete state.quizOptionOrder[q.id];
+          });
+          delete state.quizOrder[topic.id];
           state.quizIndex = 0;
           saveProgress();
           renderMain();
@@ -1812,8 +1870,16 @@
           const j = Math.floor(Math.random() * (i + 1));
           [pool[i], pool[j]] = [pool[j], pool[i]];
         }
+        const selectedQuestions = pool.slice(0, Math.min(count, pool.length));
+        const optionOrder = {};
+        for (const q of selectedQuestions) {
+          if (q.type === "mcq" && Array.isArray(q.options)) {
+            optionOrder[q.id] = shuffleArray(q.options.map((_, i) => i));
+          }
+        }
         state.exam = {
-          questions: pool.slice(0, Math.min(count, pool.length)),
+          questions: selectedQuestions,
+          optionOrder,
           draft: {},
           currentIndex: 0,
           submitted: false,

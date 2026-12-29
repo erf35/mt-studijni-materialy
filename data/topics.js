@@ -1106,10 +1106,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou maximální napájecí a chladicí kapacitu na jeden slot nabízí modulární standard AXIe oproti typickým 38 W na slot u PXIe?",
         "options": [
-          "Až 200 W na slot (a 5,6× větší prostor pro kartu)",
-          "Až 50 W na slot",
+          "Až 200 W na jeden slot",
           "Přesně 75 W na slot",
-          "12 W na slot bez aktivního chlazení"
+          "Až 50 W na jeden slot",
+          "Až 12 W bez chlazení"
         ],
         "correct": 0,
         "explanation": "Standard AXIe (od r. 2009 na sběrnici PCI Express) poskytuje 5,6× větší plochu karty a až 200 W napájení a chlazení na slot oproti typickým 38 W/slot u PXIe.",
@@ -1126,10 +1126,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je správný postup při instalaci knihoven NI-VISA a Keysight VISA na stejný řídicí počítač?",
         "options": [
-          "Nejprve nainstalovat Keysight VISA a poté NI-VISA jako primární",
-          "Nejprve nainstalovat NI-VISA (vždy jako primární) a poté Keysight VISA v režimu side-by-side",
-          "Oba balíky nelze na jednom PC provozovat současně",
-          "Instalovat pouze ovladače IVI, které vrstvu VISA plně nahrazují"
+          "Instalovat pouze IVI, které vrstvu VISA nahrazuje",
+          "Nejprve NI-VISA, poté Keysight VISA side-by-side",
+          "Nejprve Keysight VISA a poté NI-VISA jako primární",
+          "Oba balíky nelze na jednom PC provozovat současně"
         ],
         "correct": 1,
         "explanation": "Pokud jsou na jednom PC potřeba obě knihovny, instaluje se nejprve NI-VISA jako primární a následně Keysight VISA v režimu side-by-side.",
@@ -1146,12 +1146,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co přesně označuje hlavička binárního bloku `#220` podle standardu IEEE 488.2 v komunikaci SCPI?",
         "options": [
-          "220 šestnáctibitových slov",
-          "Blok číslo 2 s 20 dekadickými číslicemi",
-          "Následuje 2číslicový údaj délky (20), tedy přesně 20 bajtů binárních dat",
-          "Přenos v ASCII kódu po 220 znacích"
+          "Následuje přesně 220 šestnáctibitových slov dat",
+          "Přenos v ASCII kódu po skupinách 220 znaků",
+          "Blok číslo 2 obsahující 20 dekadických číslic",
+          "Dvoučíslicový údaj délky, tedy 20 bajtů dat"
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "V hlavičce `#<D><N><data>` udává `<D>` počet číslic hodnoty `<N>` a `<N>` je počet bajtů dat. U `#220` má údaj délky 2 číslice (`20`), tedy následuje 20 bajtů dat.",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -1166,12 +1166,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který komunikační protokol po rozhraní LAN dosáhl v testu přenosu 10 000 bodů na přístroji Keysight B2912A v binárním formátu nejrychlejšího času (9,0 ± 0,3 ms)?",
         "options": [
-          "RS-232 přes USB převodník",
           "GPIB (IEEE-488.1)",
+          "HiSLIP",
           "VXI-11 v režimu ASCII",
-          "HiSLIP"
+          "RS-232 přes USB převodník"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Moderní LAN protokol HiSLIP v kombinaci s binárním formátem (`FORMat:DATA REAL`) dosahuje nejnižší latence a řádově vyšší rychlosti než GPIB či ASCII.",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -1186,12 +1186,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Fixováním číselné hodnoty které základní fyzikální konstanty je od 20. 5. 2019 definován kilogram v soustavě SI?",
         "options": [
-          "Planckovy konstanty h (realizované např. Kibbleovými váhami)",
+          "Rychlosti světla c",
           "Elementárního náboje e",
-          "Avogadrovy konstanty N_A (pouze pro mol)",
-          "Rychlosti světla ve vakuu c"
+          "Planckovy konstanty h",
+          "Avogadrovy konstanty N_A"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Od redefinice 20. 5. 2019 je kilogram definován pevnou hodnotou Planckovy konstanty `h` a v praxi se realizuje pomocí Kibbleových vah (nebo rentgenové krystalové hustoty křemíku).",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -1206,12 +1206,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakému efektivnímu napětí na impedanci 50 Ω odpovídá výkonová hladina 0 dBm (1 mW)?",
         "options": [
-          "1,000 V",
-          "0,224 V",
           "0,775 V",
-          "0,274 V"
+          "0,274 V",
+          "0,224 V",
+          "1,000 V"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Ze vztahu `U_RMS = √(P · R) = √(0,001 W · 50 Ω) = √0,05 ≈ 0,2236 V ≈ 0,224 V` (na 75 Ω by to bylo 0,274 V).",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -1226,12 +1226,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Teploměr naměřil hodnotu x_m = 20,4 °C při referenční teplotě x_ref = 20,0 °C. Jaká je chyba Δx a jaká je korekce C?",
         "options": [
-          "Δx = −0,4 °C a C = −0,4 °C",
-          "Δx = +0,4 °C a C = +0,4 °C",
           "Δx = +0,4 °C a C = −0,4 °C",
-          "Δx = −0,4 °C a C = +0,4 °C"
+          "Δx = −0,4 °C a C = +0,4 °C",
+          "Δx = +0,4 °C a C = +0,4 °C",
+          "Δx = −0,4 °C a C = −0,4 °C"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "Chyba měření je `Δx = x_m − x_ref = 20,4 − 20,0 = +0,4 °C`. Korekce má opačné znaménko `C = −Δx = −0,4 °C`, aby po přičtení k indikaci dala referenční hodnotu.",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -1246,12 +1246,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Digitální multimetr má na zvoleném rozsahu krok rozlišení res = 0,01 V. Jaká je standardní nejistota typu B z rozlišení u_B,res?",
         "options": [
-          "0,01 / √3 V",
+          "0,01 / √12 V",
           "0,01 / 2 V",
           "0,01 / √6 V",
-          "0,01 / √12 V (tj. (0,01 / 2) / √3 V)"
+          "0,01 / √3 V"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Rozlišení odpovídá rovnoměrnému rozdělení v intervalu šířky `res` (`±res/2`), takže poloviční šířku `a = res/2` dělíme `√3`: `u_B,res = (res/2)/√3 = res/√12`.",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -1266,12 +1266,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak správně zaokrouhlíme vypočtenou konečnou rozšířenou nejistotu U = 0,0111 mm podle metrologických pravidel v přednášce?",
         "options": [
-          "Na 0,012 mm (začíná číslicí 1 → 2 platné číslice, vždy nahoru)",
-          "Na 0,011 mm (standardní matematické zaokrouhlení)",
-          "Na 0,02 mm (vždy 1 platná číslice nahoru)",
-          "Na 0,01 mm (1 platná číslice)"
+          "Na 0,01 mm (1 platná číslice dolů)",
+          "Na 0,02 mm (1 platná číslice nahoru)",
+          "Na 0,012 mm (2 platné číslice nahoru)",
+          "Na 0,011 mm (běžné zaokrouhlení)"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Nejistoty se zaokrouhlují vždy směrem nahoru; začíná-li první nenulovou číslicí 1 nebo 2, ponechávají se 2 platné číslice (`0,0111 → 0,012`).",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -1287,11 +1287,11 @@ window.MT_TOPICS = [
         "question": "Na stejném rezistoru působí dva vzájemně nekorelované šumy s efektivními napětími U_1 = 3 μV a U_2 = 4 μV. Jaké je výsledné efektivní šumové napětí?",
         "options": [
           "7 μV",
-          "5 μV",
           "3,5 μV",
-          "1 μV"
+          "1 μV",
+          "5 μV"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Nekorelované šumy se sčítají výkonově (kvadraticky): `U_celk = √(U_1² + U_2²) = √(3² + 4²) = √25 = 5 μV`.",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -1306,12 +1306,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Zdroj střídavého signálu má při pracovní frekvenci f₀ vnitřní impedanci Z_i = 50 + j20 Ω. Jaká impedance zátěže Z_L zajistí maximální přenos činného výkonu?",
         "options": [
-          "Z_L = 50 + j20 Ω",
+          "Z_L = 100 Ω",
           "Z_L = −50 + j20 Ω",
-          "Z_L = 50 − j20 Ω",
-          "Z_L = 100 Ω"
+          "Z_L = 50 + j20 Ω",
+          "Z_L = 50 − j20 Ω"
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Pro maximální přenos činného výkonu v AC obvodech musí platit komplexně sdružené přizpůsobení `Z_L = Z_i*`, tedy `R_L = R_i = 50 Ω` a `X_L = −X_i = −20 Ω`.",
         "ref": {
           "file": "05__Impedanční_přizpůsobení.pdf",
@@ -1326,12 +1326,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Vedení o Z_0 = 50 Ω má na konci odraženou vlnu s velikostí koeficientu odrazu ρ = |Γ| = 0,60. Kolik procent dopadajícího výkonu se odráží zpět?",
         "options": [
-          "60 %",
           "16 %",
-          "40 %",
-          "36 %"
+          "60 %",
+          "36 %",
+          "40 %"
         ],
-        "correct": 3,
+        "correct": 2,
         "explanation": "Odražený výkon je úměrný druhé mocnině amplitudy odražené vlny: `ρ² = 0,60² = 0,36`, tedy `36 %` dopadajícího výkonu se odráží zpět.",
         "ref": {
           "file": "05__Impedanční_přizpůsobení.pdf",
@@ -1347,8 +1347,8 @@ window.MT_TOPICS = [
         "question": "Neinvertující zesilovač má rezistory R_1 = 2 kΩ (k zemi) a R_2 = 8 kΩ (zpětná vazba). Jaké je jeho ideální napěťové zesílení A_CL?",
         "options": [
           "+5",
-          "−4",
           "+4",
+          "−4",
           "−5"
         ],
         "correct": 0,
@@ -1366,12 +1366,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Operační zesilovač má GBW = 2 MHz. Jaká bude přibližná šířka pásma BW neinvertujícího zapojení s nastaveným zesílením A_CL = 20?",
         "options": [
-          "40 MHz",
           "100 kHz",
           "2 MHz",
+          "40 MHz",
           "10 kHz"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "V jednopólovém modelu platí konstantní součin zesílení a šířky pásma: `BW = GBW / A_CL = 2 MHz / 20 = 100 kHz`.",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -1386,12 +1386,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je maximální teoretický odstup signál/šum (SNR) ideálního 12bitového A/D převodníku při buzení plnorozsahovým sinusovým signálem?",
         "options": [
-          "60,2 dB",
-          "72,0 dB",
           "74,0 dB",
+          "72,0 dB",
+          "60,2 dB",
           "98,1 dB"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "Dosazením `n = 12` do vztahu `SNR = 6,02 · n + 1,76` dostaneme `6,02 · 12 + 1,76 = 72,24 + 1,76 = 74,0 dB`.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -1406,12 +1406,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kolik komparátorů potřebuje klasický paralelní (Flash) A/D převodník s rozlišením 8 bitů?",
         "options": [
-          "8",
           "64",
-          "256",
-          "255"
+          "255",
+          "8",
+          "256"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Flash ADC vyžaduje `2^n − 1` komparátorů, pro `n = 8` je to tedy `2⁸ − 1 = 255` komparátorů.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -1426,12 +1426,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je fázový posun výstupního napětí oproti vstupnímu u RC dolní propusti 1. řádu přesně na mezním kmitočtu ω_c ≈ 1/(RC)?",
         "options": [
-          "−45° (−π/4 rad)",
           "−90° (−π/2 rad)",
-          "0°",
+          "−45° (−π/4 rad)",
+          "0° (0 rad)",
           "−180° (−π rad)"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "Ze vztahu `φ(ω) = arctg(−ωRC)` vychází při `ω = 1/(RC)` hodnota `arctg(−1) = −45°` (pro `ω → ∞` pak limitně `−90°`).",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -1446,12 +1446,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Levným průměrovým multimetrem (kalibrovaným faktorem 1,111 na sinus) měříme symetrický obdélníkový signál ±10 V (skutečné U_RMS = 10 V). Jakou hodnotu zobrazí?",
         "options": [
-          "9,62 V (chyba −3,8 %)",
-          "11,11 V (chyba +11,1 %)",
+          "7,07 V (chyba −29,3 %)",
           "10,00 V (chyba 0 %)",
-          "7,07 V (chyba −29,3 %)"
+          "9,62 V (chyba −3,8 %)",
+          "11,11 V (chyba +11,1 %)"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "U symetrického obdélníku ±10 V je `U_AVG,abs = 10 V`, avšak průměrový přístroj ji vynásobí `1,111`, takže zobrazí `11,11 V` (chyba `+11,1 %`).",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -1466,9 +1466,9 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Dvouvodičovým (2W) ohmmetrem měříme malý odpor R_x = 50 mΩ, přičemž každý ze dvou měřicích kabelů má odpor R_ved = 100 mΩ. Co zobrazí přístroj?",
         "options": [
-          "50 mΩ",
           "150 mΩ",
-          "250 mΩ (chyba +400 %)",
+          "50 mΩ",
+          "250 mΩ",
           "100 mΩ"
         ],
         "correct": 2,
@@ -1487,11 +1487,11 @@ window.MT_TOPICS = [
         "question": "Při stejném rozsahu (Span) na spektrálním analyzátoru snížíte šířku rozlišovacího filtru RBW 10× (např. z 10 kHz na 1 kHz). Jak se změní zobrazené šumové dno a doba sweepu?",
         "options": [
           "Šumové dno vzroste o 10 dB a doba sweepu klesne 10×",
-          "Šumové dno klesne o 20 dB a doba sweepu vzroste 10×",
-          "Změna RBW ovlivní pouze vyhlazení křivky bez vlivu na čas",
-          "Šumové dno klesne o 10 dB a doba sweepu se prodlouží 100×"
+          "Šumové dno klesne o 10 dB a doba sweepu vzroste 100×",
+          "Šumové dno zůstane stálé a doba sweepu klesne 100×",
+          "Šumové dno klesne o 20 dB a doba sweepu vzroste 10×"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Šumový výkon procházející filtrem je úměrný `RBW` (`10·log₁₀(0,1) = −10 dB`), ale doba rozmítání `T_s ≈ k · span / RBW²` naroste se čtvercem poměru (`10² = 100×`).",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -1506,12 +1506,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Osciloskop má pevnou délku záznamu N_záz = 10 kpts (10 000 vzorků) a 10 vodorovných dílků. Jaká bude aktuální vzorkovací rychlost f_s při nastavení časové základny k_X = 10 ms/div?",
         "options": [
-          "100 kSa/s",
-          "1 GSa/s",
+          "1 kSa/s",
           "10 MSa/s",
-          "1 kSa/s"
+          "1 GSa/s",
+          "100 kSa/s"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Celková doba záznamu je `T_záz = 10 dílků · 10 ms/div = 0,1 s`. Vzorkovací rychlost klesne na `f_s = N_záz / T_záz = 10 000 / 0,1 s = 100 000 Sa/s = 100 kSa/s`.",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -1526,12 +1526,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který jev spolehlivě odhalí porovnávací měření útlumu optické trasy na 1310 nm a 1550 nm, jestliže je útlum při 1550 nm výrazně vyšší než při 1310 nm?",
         "options": [
+          "Použití diody APD místo PIN",
           "Příliš krátké vlákno s nulovou disperzí",
-          "Ostrý makrooheb nebo mikrooheb vlákna",
           "Rayleighův rozptyl v čistém skle",
-          "Použití diody APD místo PIN"
+          "Ostrý makrooheb nebo mikrooheb vlákna"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Delší vlnová délka 1550 nm je v jádru méně těsně vázána a je na ztráty ohybem mnohem citlivější než 1310 nm (zatímco Rayleighův rozptyl je naopak menší při 1550 nm).",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -1546,12 +1546,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Která laserová vlnová délka dokáže projít oční optikou až na sítnici, ale nevyvolává ochrannou averzní reakci na světlo (mrkací reflex)?",
         "options": [
-          "10,6 μm (CO₂ laser — pohlcuje se v rohovce)",
           "532 nm (zelený SHG Nd:YAG — viditelný)",
           "1064 nm (základní Nd:YAG v oblasti IR-A)",
-          "248 nm (UV-C excimerový laser — pohlcuje se v rohovce)"
+          "248 nm (UV-C excimerový laser — pohlcuje se v rohovce)",
+          "10,6 μm (CO₂ laser — pohlcuje se v rohovce)"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "Neviditelné blízké infračervené záření IR-A (780–1400 nm, např. 1064 nm u Nd:YAG) prochází rohovkou a čočkou a zaostří se na sítnici, aniž by vyvolalo mrkací reflex.",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -1566,12 +1566,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Pulzní laser vyzařuje obdélníkové pulzy o energii E_p = 1 mJ, délce τ = 10 ns a opakovací frekvenci f = 1 kHz. Jaký je jeho špičkový výkon P_š a střední výkon P_stř?",
         "options": [
-          "P_š = 1 W, P_stř = 100 kW",
           "P_š = 1 kW, P_stř = 100 W",
           "P_š = 10 kW, P_stř = 10 W",
-          "P_š = 100 kW, P_stř = 1 W"
+          "P_š = 100 kW, P_stř = 1 W",
+          "P_š = 1 W, P_stř = 100 kW"
         ],
-        "correct": 3,
+        "correct": 2,
         "explanation": "`P_š = E_p / τ = 10⁻³ J / 10⁻⁸ s = 10⁵ W = 100 kW`; `P_stř = E_p · f = 10⁻³ J · 10³ Hz = 1 W`.",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -2475,12 +2475,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou komunikační sběrnici využívá moderní modulární standard AXIe (od roku 2009)?",
         "options": [
-          "PCI Express",
-          "GPIB (IEEE-488)",
           "RS-232",
-          "VXI-11"
+          "GPIB (IEEE-488)",
+          "VXI-11",
+          "PCI Express"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Stejně jako PXIe využívá modulární standard AXIe sběrnici PCI Express, ale nabízí větší prostor a výkon napájení.",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2495,12 +2495,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou maximální napájecí a chladicí kapacitu na jeden slot nabízí standard AXIe oproti PXIe?",
         "options": [
+          "Až 500 W oproti 100 W u PXIe",
           "Až 100 W oproti 25 W u PXIe",
-          "Až 200 W oproti typickým 38 W u PXIe",
           "Až 240 W oproti 15 W u PXIe",
-          "Až 500 W oproti 100 W u PXIe"
+          "Až 200 W oproti 38 W u PXIe"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "AXIe poskytuje až 200 W na slot (proti typickým 38 W na slot u PXIe) a 5,6× více místa pro zásuvnou kartu.",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2515,12 +2515,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "V jakém roce bylo rozhraní HPIB standardizováno jako IEEE-488 (IEEE-488.1)?",
         "options": [
-          "1965",
-          "1987",
+          "1990",
           "1975",
-          "1990"
+          "1965",
+          "1987"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "HP vyvinula HPIB v roce 1965, standard IEEE-488.1 vznikl v roce 1975 (1 MB/s), IEEE-488.2 v roce 1987 a SCPI v roce 1990.",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2535,12 +2535,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak se nazýval strukturovaný komunikační jazyk vyvinutý společností HP v 80. letech, z něhož v roce 1990 vznikl standard SCPI?",
         "options": [
-          "R2D2",
+          "TMSL",
           "USBTMC",
-          "HiSLIP",
-          "TMSL"
+          "R2D2",
+          "HiSLIP"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "TMSL (Test and Measurement Systems Language) navrhla firma HP koncem 80. let a v roce 1990 jej uvolnila konsorciu SCPI.",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2555,12 +2555,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kolik tříd přístrojů je definováno v rámci specifikace IVI ovladačů?",
         "options": [
-          "13",
           "8",
+          "13",
           "10",
           "16"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "V rámci IVI je definováno 13 tříd přístrojů (od IviDmm a IviScope až po IviDigitizer a IviCounter).",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2576,11 +2576,11 @@ window.MT_TOPICS = [
         "question": "Která vlastnost IVI ovladačů odstraňuje redundantní komunikaci ukládáním aktuálního nastavení přístroje a urychluje tím měření?",
         "options": [
           "Range Checking",
+          "Class Extension",
           "State Caching",
-          "Inherent Capabilities",
-          "Class Extension"
+          "Inherent Capabilities"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "State Caching (ukládání stavu) uchovává stav přístroje v ovladači, takže neposílá nadbytečné příkazy a urychluje měření.",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2595,12 +2595,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Která varianta IVI ovladače existuje pouze pro rozhraní IVI-C jako mezivrstva mezi vývojovým prostředím a ovladačem konkrétního přístroje?",
         "options": [
-          "IVI Custom Specific Driver",
-          "IVI Class-Compliant Specific Driver",
           "IVI Class Driver",
-          "VEE Panel Driver"
+          "VEE Panel Driver",
+          "IVI Custom Specific Driver",
+          "IVI Class-Compliant Specific Driver"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "IVI Class Driver je dostupný pouze pro IVI-C a tvoří vrstvu mezi vývojovým prostředím a ovladačem pro konkrétní přístroj.",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2617,10 +2617,10 @@ window.MT_TOPICS = [
         "options": [
           "GPIB0::1::INSTR",
           "USB0::1::INSTR",
-          "TCPIP0::1::INSTR",
-          "ASRL1::INSTR"
+          "ASRL1::INSTR",
+          "TCPIP0::1::INSTR"
         ],
-        "correct": 3,
+        "correct": 2,
         "explanation": "Pro RS-232 používá VISA formát ASRLboard[::INSTR], například ASRL1::INSTR.",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2635,12 +2635,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který nástroj v balíku Keysight IO Libraries Suite slouží k logování komunikace s přístroji pro vyhledávání chyb?",
         "options": [
-          "IO Monitor",
-          "Connection Expert",
           "Interactive IO",
-          "Remote IO Server"
+          "IO Monitor",
+          "Remote IO Server",
+          "Connection Expert"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "IO Monitor loguje komunikaci s přístroji; Connection Expert vyhledává/konfiguruje přístroje a Interactive IO posílá jednotlivé SCPI příkazy.",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2657,8 +2657,8 @@ window.MT_TOPICS = [
         "options": [
           "+5 V až +15 V",
           "−5 V až −15 V",
-          "−3 V až +3 V",
-          "0 V až +0,8 V"
+          "0 V až +0,8 V",
+          "−3 V až +3 V"
         ],
         "correct": 1,
         "explanation": "U RS-232 odpovídá logická 1 zápornému napětí: −5 V až −15 V na vysílači (−3 V až −15 V na přijímači); +5 až +15 V je logická 0.",
@@ -2676,9 +2676,9 @@ window.MT_TOPICS = [
         "question": "Jaká maximální délka kabelu je podle tabulky přípustná pro RS-232 při přenosové rychlosti 19 200 Bd (a při 2 400 Bd)?",
         "options": [
           "5 m (při 2 400 Bd až 100 m)",
-          "20 m (při 2 400 Bd až 300 m)",
+          "100 m (při 2 400 Bd až 1 500 m)",
           "15 m (při 2 400 Bd až 900 m)",
-          "100 m (při 2 400 Bd až 1 500 m)"
+          "20 m (při 2 400 Bd až 300 m)"
         ],
         "correct": 2,
         "explanation": "Pro 19 200 Bd je maximální délka 15 m (50 ft), pro 9 600 Bd je 150 m, pro 4 800 Bd 300 m a pro 2 400 Bd až 900 m (3 000 ft).",
@@ -2695,12 +2695,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kolik zařízení lze maximálně připojit na jednu sběrnici GPIB a jaká je celková maximální délka kabelů?",
         "options": [
-          "Max. 127 zařízení, celkem 5 m",
+          "Max. 15 zařízení, celkem 20 m",
           "Max. 8 zařízení, celkem 15 m",
           "Max. 32 zařízení, celkem 100 m",
-          "Max. 15 zařízení, celkem 20 m (2 m na přístroj)"
+          "Max. 127 zařízení, celkem 5 m"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Sběrnice GPIB dovoluje řetězit maximálně 15 zařízení při celkové délce kabelu nejvýše 20 m (2 m na jeden přístroj).",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2716,9 +2716,9 @@ window.MT_TOPICS = [
         "question": "Jaký standard definuje komunikaci měřicích přístrojů přes rozhraní USB?",
         "options": [
           "USBTMC",
-          "LXI",
+          "VXI-11",
           "HiSLIP",
-          "VXI-11"
+          "LXI"
         ],
         "correct": 0,
         "explanation": "Většina moderních měřicích přístrojů podporuje standard USBTMC (USB Test and Measurement Class).",
@@ -2735,12 +2735,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který komunikační protokol po rozhraní LAN dosáhl v testu přenosu 10 000 bodů (Keysight B2912A) nejrychlejšího času 9,0 ms?",
         "options": [
-          "LAN (VXI-11)",
-          "LAN (HiSLIP)",
           "LAN (socket)",
-          "USB 2.0"
+          "LAN (VXI-11)",
+          "USB 2.0",
+          "LAN (HiSLIP)"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "LAN (HiSLIP) přenesl 10 000 bodů v binární podobě za 9,0 ± 0,3 ms (proti 90 ms u USB 2.0, 94 ms u LAN socket a 144 ms u VXI-11).",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2755,12 +2755,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co přesně vyjadřuje hlavička binárního bloku `#220` podle standardu IEEE 488.2?",
         "options": [
-          "220 datových bytů",
-          "20 prvků po 2 bytech (celkem 40 bytů)",
-          "Následuje 2ciferné číslo udávající délku bloku 20 bytů",
-          "Verzi protokolu 2 a 20 bitů na vzorek"
+          "Blok tvoří 20 prvků po 2 bajtech (40 bajtů)",
+          "Udává verzi protokolu 2 a 20 bitů na vzorek",
+          "Přenos obsahuje celkem 220 datových bajtů",
+          "Dvouciferný údaj udává délku 20 bajtů dat"
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Formát je #<počet_následujících_číslic><počet_bytů><data>: číslice 2 znamená, že délka bloku (20 bytů, např. pět 32bitových čísel) je zapsána dvěma číslicemi.",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2775,12 +2775,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co označují složené závorky `{ }` v dokumentaci syntaxe příkazů SCPI?",
         "options": [
+          "Výběr z možností nebo opakovanou část příkazu",
           "Volitelnou část příkazu, kterou lze vynechat",
-          "Číselnou hodnotu parametru",
-          "Oddělení dvou příkazů na jednom řádku",
-          "Výběr z možností nebo část, kterou lze opakovat 0× i vícekrát"
+          "Oddělovač dvou nezávislých příkazů na řádku",
+          "Povinný číselný parametr v desítkové soustavě"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Složené závorky { } označují výběr z možností (např. {<range>|MIN|MAX}) nebo opakovatelnou část (0× i vícekrát); volitelná část se zapisuje v [ ].",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2795,12 +2795,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který společný příkaz IEEE 488.2 slouží ke spuštění základního vnitřního testu přístroje (self-test query)?",
         "options": [
-          "*TST?",
-          "*RST",
           "*IDN?",
-          "*CLS"
+          "*CLS",
+          "*TST?",
+          "*RST"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "*TST? vrátí výsledek základního self-testu; *RST resetuje přístroj, *IDN? vrací identifikaci a *CLS maže stavové registry.",
         "ref": {
           "file": "01. Automatizovaná měřicí pracoviště.pdf",
@@ -2817,8 +2817,8 @@ window.MT_TOPICS = [
         "options": [
           "VEE Express",
           "VEE Pro Runtime",
-          "VEE Panel Driver",
-          "VEE Plug&Play"
+          "VEE Plug&Play",
+          "VEE Panel Driver"
         ],
         "correct": 1,
         "explanation": "VEE Pro Runtime slouží pouze ke spouštění navržených programů; VEE Pro je plné vývojové prostředí a VEE Express je omezená verze k DAQ jednotkám.",
@@ -3797,12 +3797,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou funkci plní měření v uzavřeném regulačním obvodu?",
         "options": [
-          "Poskytuje zpětnou vazbu o skutečném stavu regulované veličiny pro vyhodnocení odchylky",
-          "Nahrazuje akční člen při přímém zásahu do technologického procesu",
-          "Generuje žádanou hodnotu w(t) bez nutnosti porovnání",
-          "Odstraňuje potřebu regulátoru v automatickém řízení"
+          "Generuje žádanou hodnotu w(t) bez zpětného porovnání",
+          "Dodává zpětnou vazbu o skutečné regulované veličině",
+          "Nahrazuje akční člen při zásahu do průběhu procesu",
+          "Eliminuje nutnost regulátoru v automatické smyčce"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "Měření dodává regulátoru zpětnou vazbu o skutečném stavu regulované veličiny, čímž umožňuje určit regulační odchylku a řídit zásah akčního členu.",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -3817,10 +3817,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který prvek stojí na úplném začátku (1. stupeň) měřicího řetězce a je v přímém kontaktu s měřeným jevem?",
         "options": [
+          "Úprava signálu",
+          "Snímač",
           "A/D převodník",
-          "Snímač (senzor)",
-          "Indikace",
-          "Úprava signálu"
+          "Indikace"
         ],
         "correct": 1,
         "explanation": "Pořadí prvků měřicího řetězce je: 1. snímač → 2. měřicí převodník → 3. úprava signálu → 4. zpracování → 5. indikace.",
@@ -3837,10 +3837,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký podíl výrobních nákladů představuje měření v oblasti nanotechnologií podle údajů uvedených v přednášce?",
         "options": [
-          "Kolem 6 %",
+          "Přesně 25 %",
           "10 až 15 %",
           "Až 70 %",
-          "Přesně 25 %"
+          "Kolem 6 %"
         ],
         "correct": 2,
         "explanation": "Zatímco ve vyspělých státech činí náklady na měření ~6 % HDP a v moderní průmyslové výrobě 10–15 % výrobních nákladů, v nanotechnologiích dosahují až 70 %.",
@@ -3857,12 +3857,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Která oblast metrologie se zabývá správnými výsledky měření při úředních a obchodních transakcích za účelem ochrany veřejného zájmu?",
         "options": [
-          "Průmyslová metrologie",
-          "Vědecká metrologie",
+          "Legální metrologie",
           "Fundamentální metrologie",
-          "Legální metrologie"
+          "Průmyslová metrologie",
+          "Vědecká metrologie"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Legální metrologie chrání veřejný zájem a zajišťuje správné výsledky měření při úředních a obchodních transakcích.",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -3877,12 +3877,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak se v řetězci metrologické návaznosti mění nejistota měření směrem od definice SI ke koncovému měřidlu uživatele?",
         "options": [
-          "Nejistota se směrem k nižším úrovním zvětšuje",
-          "Nejistota zůstává ve všech článcích řetězce konstantní",
+          "Nejistotu mají pouze pracovní etalony, nikoli primární",
           "Nejistota směrem k uživateli klesá díky opakované kalibraci",
-          "Nejistotu mají pouze pracovní etalony, nikoli primární"
+          "Nejistota se směrem k nižším úrovním zvětšuje",
+          "Nejistota zůstává ve všech článcích řetězce konstantní"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Každé porovnání (kalibrace) propojuje výsledek s vyšší referencí a zároveň přispívá k nejistotě, takže nejistota se směrem dolů zvětšuje.",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -3897,12 +3897,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Která česká instituce odpovídá za akreditaci a zastupuje ČR v evropské organizaci EA a světových ILAC / IAF?",
         "options": [
+          "ČOI",
           "ÚNMZ",
           "ČIA",
-          "ČMI",
-          "ČOI"
+          "ČMI"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Český institut pro akreditaci (ČIA) zajišťuje oblast akreditace a spolupracuje na evropské úrovni s EA a na světové s ILAC / IAF.",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -3917,12 +3917,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Fixováním číselné hodnoty které konstanty je od 20. 5. 2019 definován kilogram?",
         "options": [
+          "Elementárního náboje e",
           "Boltzmannovy konstanty k",
           "Avogadrovy konstanty N_A",
-          "Planckovy konstanty h",
-          "Elementárního náboje e"
+          "Planckovy konstanty h"
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Kilogram je od 20. 5. 2019 definován fixováním Planckovy konstanty h = 6,626 070 15 × 10⁻³⁴ J·s.",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -3937,12 +3937,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký princip využívají Kibbleovy váhy pro současnou praktickou realizaci kilogramu?",
         "options": [
-          "Měření počtu interferenčních proužků laseru ve vakuu",
-          "Vážení mezinárodního platinovo-iridiového prototypu v Sèvres",
-          "Počítání atomů v monokrystalu uhlíku ¹²C",
-          "Porovnání elektromagnetické síly s tíhou závaží na základě rovnosti elektrického a mechanického výkonu"
+          "Porovnání s platinovo-iridiovým prototypem v Sèvres",
+          "Rovnost elektromagnetického a mechanického výkonu",
+          "Určování počtu atomů v monokrystalu uhlíku ¹²C",
+          "Počítání interferenčních proužků laseru ve vakuu"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Kibbleovy váhy porovnávají elektromagnetickou sílu s tíhou závaží pomocí elektrických měření (elektrický výkon = mechanický výkon).",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -3957,12 +3957,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Která čtveřice desetinných předpon SI byla nově zavedena od roku 2022?",
         "options": [
-          "quetta (Q), ronna (R), ronto (r), quecto (q)",
           "yotta (Y), zetta (Z), zepto (z), yokto (y)",
           "exa (E), peta (P), femto (f), atto (a)",
-          "kilo (k), mega (M), mikro (µ), nano (n)"
+          "kilo (k), mega (M), mikro (µ), nano (n)",
+          "quetta (Q), ronna (R), ronto (r), quecto (q)"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Od roku 2022 byly přijaty předpony pro 10³⁰ (quetta Q), 10²⁷ (ronna R), 10⁻²⁷ (ronto r) a 10⁻³⁰ (quecto q).",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -3977,12 +3977,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Která z následujících jednotek patří podle přehledu v přednášce mezi jednotky mimo SI NEUZNÁVANÉ?",
         "options": [
+          "Milimetr rtuti (mm Hg = 133,322 Pa)",
           "Bar (bar = 100 000 Pa)",
-          "Atmosféra (atm = 101 325 Pa)",
           "Elektronvolt (eV)",
-          "Milimetr rtuti (mm Hg = 133,322 Pa)"
+          "Atmosféra (atm = 101 325 Pa)"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Atmosféra (atm), mikron (µ), světelný rok (ly), kilopond (kp) a mezinárodní kalorie (cal) patří mezi neuznávané jednotky, zatímco bar, eV a mm Hg (pro tlak krve) jsou mezi přijatými.",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -3997,10 +3997,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakému efektivnímu napětí na impedanci 50 Ω odpovídá výkonová úroveň 0 dBm (1 mW)?",
         "options": [
-          "1,000 V",
+          "0,071 V",
           "0,274 V",
           "0,224 V",
-          "0,071 V"
+          "1,000 V"
         ],
         "correct": 2,
         "explanation": "Pro P_ref = 0,001 W a R = 50 Ω vychází U_ref = √(0,001 · 50) = √0,05 ≈ 0,224 V (0,274 V platí pro 75 Ω).",
@@ -4017,12 +4017,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Anténa má udávaný zisk 10 dBi. Jaký je její přibližný zisk vyjádřený v jednotkách dBd (vůči půlvlnnému dipólu)?",
         "options": [
-          "12,15 dBd",
           "10,00 dBd",
+          "7,85 dBd",
           "20,00 dBd",
-          "7,85 dBd"
+          "12,15 dBd"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Dipól má zisk přibližně 2,15 dBi, proto je hodnota v dBd o 2,15 dB nižší než v dBi: 10 − 2,15 = 7,85 dBd.",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -4037,12 +4037,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaké logaritmické úrovně odpovídají napětí U = 23 mV podle řešeného příkladu 5?",
         "options": [
-          "87,2 dBµV, 27,2 dBmV, −32,8 dBV",
-          "27,2 dBµV, 87,2 dBmV, −23,0 dBV",
           "87,2 dBµV, 23,8 dBmV, −19,7 dBV",
-          "60,0 dBµV, 20,0 dBmV, −40,0 dBV"
+          "60,0 dBµV, 20,0 dBmV, −40,0 dBV",
+          "27,2 dBµV, 87,2 dBmV, −23,0 dBV",
+          "87,2 dBµV, 27,2 dBmV, −32,8 dBV"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "20·log₁₀(23·10⁻³/10⁻⁶) = 87,2 dBµV; 20·log₁₀(23·10⁻³/10⁻³) = 27,2 dBmV; 20·log₁₀(23·10⁻³/1) = −32,8 dBV.",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -4057,12 +4057,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Linkový zesilovač na impedanci 600 Ω zesílí vstupní napětí 100 mV na výstupních 1,55 V. Jaký je jeho napěťový zisk v dB?",
         "options": [
-          "6,0 dB",
           "23,8 dB",
           "15,5 dB",
+          "6,0 dB",
           "40,0 dB"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "Z příkladu 7: G_dB = 20·log₁₀(1,55 / 0,1) = 23,8 dB (výstupní výkon 4 mW pak odpovídá +6 dBm).",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -4077,12 +4077,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který pojem označuje hodnotu přisouzenou dohodou pro daný účel, například hodnotu etalonu?",
         "options": [
+          "Konvenční hodnota",
           "Pravá hodnota",
           "Indikace",
-          "Konvenční hodnota",
           "Naměřená hodnota"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "Konvenční hodnota je hodnota přisouzená dohodou pro daný účel (např. hodnota etalonu); pravá hodnota je ideový pojem v praxi nepoznatelný.",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -4097,12 +4097,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak se vyhodnocuje složka nejistoty Typu A?",
         "options": [
-          "Výhradně z kalibračního listu přístroje",
-          "Pouze z rozlišení displeje a zkušenosti operátora",
-          "Odečtením třídy přesnosti analogového měřidla",
-          "Statistickou analýzou naměřených hodnot z opakovaných měření"
+          "Z deklarované třídy přesnosti analogového měřidla",
+          "Z rozlišení displeje a technické specifikace výrobce",
+          "Statistickou analýzou řady opakovaných měření",
+          "Z hodnot uvedených v kalibračním listu přístroje"
         ],
-        "correct": 3,
+        "correct": 2,
         "explanation": "Nejistota Typu A se vyhodnocuje statistickou analýzou opakovaných měření; Typ B jinými prostředky (kalibrační list, specifikace, rozlišení, zkušenost).",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -4117,12 +4117,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je chyba e a korekce C, pokud je referenční hodnota x_ref = 10,000 V a indikace přístroje x_ind = 10,080 V?",
         "options": [
-          "e = +0,080 V, C = −0,080 V",
           "e = −0,080 V, C = +0,080 V",
+          "e = +0,080 V, C = +0,080 V",
           "e = 0,080 V bez znaménka, C = 0 V",
-          "e = +0,080 V, C = +0,080 V"
+          "e = +0,080 V, C = −0,080 V"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Chyba měření e = x_měř − x_ref = 10,080 − 10,000 = +0,080 V. Korekce má opačné znaménko: C = −e = −0,080 V.",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -4137,12 +4137,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak se nazývá vlastnost statické charakteristiky, kdy výstup přístroje při stejném vstupu závisí na směru (rostoucí vs. klesající vstup), jakým se k hodnotě přibližujeme?",
         "options": [
-          "Drift citlivosti",
           "Hystereze",
-          "Saturace",
-          "Nulový posun (offset)"
+          "Drift citlivosti",
+          "Nulový posun (offset)",
+          "Saturace"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "Hystereze znamená závislost výstupu na směru změny vstupní veličiny (rostoucí vs. klesající větev charakteristiky).",
         "ref": {
           "file": "02. Měření, terminologie, jednotky SI.pdf",
@@ -5043,9 +5043,9 @@ window.MT_TOPICS = [
         "question": "Jak je definována chyba měření Δx při porovnání naměřené hodnoty x_m s referenční hodnotou x_ref?",
         "options": [
           "Δx = x_m − x_ref",
-          "Δx = x_ref − x_m",
           "Δx = |x_m − x_ref| / x_ref",
-          "Δx = (x_m + x_ref) / 2"
+          "Δx = (x_m + x_ref) / 2",
+          "Δx = x_ref − x_m"
         ],
         "correct": 0,
         "explanation": "Chyba měření je definována jako rozdíl naměřené a referenční hodnoty Δx = x_m − x_ref; může být kladná, záporná nebo nulová.",
@@ -5062,12 +5062,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Teploměr naměřil 20,4 °C při referenční teplotě 20,0 °C. Jaká je chyba a jaká korekce výsledku?",
         "options": [
-          "Chyba −0,4 °C, korekce +0,4 °C",
           "Chyba +0,4 °C, korekce −0,4 °C",
           "Chyba +0,4 °C, korekce +0,4 °C",
+          "Chyba −0,4 °C, korekce +0,4 °C",
           "Chyba 0,4 °C, nejistota je po korekci nulová"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "Δx = 20,4 − 20,0 = +0,4 °C; korekce má opačné znaménko (−0,4 °C). I po korekci zůstává nejistota (např. z nejistoty reference).",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -5082,12 +5082,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který z následujících jevů patří mezi chyby instalace (nikoli vlastní konstrukce měřidla)?",
         "options": [
-          "Opotřebení a stárnutí měřidla",
-          "Paralaxa při odečtu stupnice ze strany",
-          "Nesprávné zapojení, umístění nebo nastavení měřidla při konkrétním měření",
-          "Předčasné zaokrouhlení během výpočtu"
+          "Postupné opotřebení a stárnutí částí měřidla",
+          "Nesprávné zapojení nebo umístění při měření",
+          "Paralaxa vzniklá při šikmém odečtu stupnice",
+          "Předčasné zaokrouhlení během zpracování dat"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "Chyby instalace jsou způsobeny způsobem zapojení, umístění nebo nastavení měřidla při měření, nikoli jeho konstrukcí.",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -5102,12 +5102,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "S jakým metrologickým pojmem souvisejí systematické chyby měření?",
         "options": [
+          "Pravdivost (trueness)",
           "Preciznost (precision)",
           "Odlehlé hodnoty (outliers)",
-          "Rozlišovací schopnost",
-          "Pravdivost (trueness)"
+          "Rozlišovací schopnost"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Náhodné chyby souvisejí s precizností (precision), systematické chyby s pravdivostí (trueness) a hrubé chyby s odlehlými hodnotami (outliers).",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -5122,12 +5122,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká pravděpodobnost přísluší jednotlivému konkrétnímu bodu P(X = x) u spojité náhodné veličiny?",
         "options": [
-          "P(X = x) = 0",
           "P(X = x) = f(x)",
           "P(X = x) = 1",
+          "P(X = x) = 0",
           "P(X = x) = F(x)"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "U spojité náhodné veličiny je pravděpodobnost jedné konkrétní hodnoty nulová P(X = x) = 0; nenulová je pouze pravděpodobnost intervalu P(a < X ≤ b).",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -5142,12 +5142,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kolik procent hodnot normálního rozdělení leží přibližně v intervalu (μ − 2σ, μ + 2σ)?",
         "options": [
+          "99,7 %",
           "57,7 %",
-          "95,5 %",
           "68,3 %",
-          "99,7 %"
+          "95,5 %"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Pro normální rozdělení pokrývá ±1σ přibližně 68,3 %, ±2σ přibližně 95,5 % a ±3σ přibližně 99,7 % hodnot.",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -5162,12 +5162,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je směrodatná odchylka σ spojitého rovnoměrného rozdělení na intervalu (μ − a, μ + a)?",
         "options": [
-          "σ = a / 2",
           "σ = a / √2",
           "σ = a / √3",
+          "σ = a / 2",
           "σ = 2a / √3"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "Směrodatná odchylka rovnoměrného rozdělení na intervalu o poloviční šířce a je σ = (2a)/√12 = a/√3.",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -5182,10 +5182,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou pravděpodobnost má rovnoměrně rozdělená veličina v intervalu (μ − σ, μ + σ)?",
         "options": [
-          "68,3 %",
           "95,5 %",
           "50,0 %",
-          "57,7 % (≈ 58 %)"
+          "68,3 %",
+          "57,7 %"
         ],
         "correct": 3,
         "explanation": "Na rozdíl od normálního rozdělení (68,3 %) je u rovnoměrného rozdělení pravděpodobnost odchylky do ±1σ rovna 1/√3 ≈ 57,7 % (≈ 58 %).",
@@ -5202,12 +5202,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak vypočteme kombinovanou standardní nejistotu u_c(x) ze složek u_A(x) a u_B(x)?",
         "options": [
+          "u_c(x) = max(u_A(x), u_B(x))",
           "u_c(x) = √(u_A²(x) + u_B²(x))",
-          "u_c(x) = u_A(x) + u_B(x)",
           "u_c(x) = (u_A(x) + u_B(x)) / 2",
-          "u_c(x) = max(u_A(x), u_B(x))"
+          "u_c(x) = u_A(x) + u_B(x)"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "Kombinovaná standardní nejistota vzniká kvadratickým sloučením příspěvků typu A a typu B: u_c(x) = √(u_A²(x) + u_B²(x)).",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -5223,11 +5223,11 @@ window.MT_TOPICS = [
         "question": "Jak určíme standardní nejistotu typu B zdroje Z_j, máme-li v kalibračním certifikátu uvedenou rozšířenou nejistotu U a koeficient k?",
         "options": [
           "u_B(z_j) = U · k",
+          "u_B(z_j) = U / √3",
           "u_B(z_j) = U / k",
-          "u_B(z_j) = U / √12",
-          "u_B(z_j) = U / √3"
+          "u_B(z_j) = U / √12"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Protože v certifikátu je uvedena rozšířená nejistota U = k · u_B, získáme standardní nejistotu vydělením činitelem rozšíření: u_B(z_j) = U / k.",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -5242,12 +5242,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Digitální multimetr má na zvoleném rozsahu krok rozlišení res = 0,01 V. Jaká je standardní nejistota typu B z rozlišení u_B,res?",
         "options": [
+          "0,01 / √12 ≈ 0,00289 V",
           "0,01 / 2 = 0,005 V",
           "0,01 / √3 ≈ 0,00577 V",
-          "0,01 / √12 ≈ 0,00289 V",
           "0,01 / √2 ≈ 0,00707 V"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "Chyba rozlišení je v mezích ±res/2 s rovnoměrným rozdělením, proto u_B,res = (res/2)/√3 = res/√12 = 0,01/√12 ≈ 0,00289 V.",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -5263,11 +5263,11 @@ window.MT_TOPICS = [
         "question": "Analogový voltmetr s rozsahem 100 V má třídu přesnosti TP = 1,5. Jaká je standardní nejistota typu B ze specifikace přístroje u_B,spec?",
         "options": [
           "1,5 V",
-          "1,5 / 2 = 0,75 V",
-          "1,5 / √12 ≈ 0,433 V",
-          "((100 · 1,5) / 100) / √3 = 1,5 / √3 ≈ 0,866 V"
+          "0,75 V",
+          "0,866 V",
+          "0,433 V"
         ],
-        "correct": 3,
+        "correct": 2,
         "explanation": "Mez chyby analogového přístroje je (rozsah · TP) / 100 = 1,5 V; pro standardní nejistotu dělíme √3: 1,5 / √3 ≈ 0,866 V.",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -5282,12 +5282,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je koeficient citlivosti A_d = ∂V / ∂d pro objem koule V(d) = (1/6)·π·d³?",
         "options": [
-          "(1/2) · π · d²",
+          "(1/3) · π · d³",
           "(1/6) · π · d²",
           "π · d²",
-          "(1/3) · π · d³"
+          "(1/2) · π · d²"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Derivací V(d) = (1/6)·π·d³ podle průměru d dostaneme ∂V/∂d = (3/6)·π·d² = (1/2)·π·d² (jak je použito i v příkladu pingpongového míčku).",
         "ref": {
           "file": "03a. Nejistoty měření.pdf",
@@ -5302,10 +5302,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kolik platných číslic má zápis 0,0100?",
         "options": [
-          "2 platné číslice",
-          "3 platné číslice",
           "4 platné číslice",
-          "5 platných číslic"
+          "3 platné číslice",
+          "5 platných číslic",
+          "2 platné číslice"
         ],
         "correct": 1,
         "explanation": "Úvodní nuly (0,0) se nepočítají; začínáme první nenulovou číslicí zleva (1) a koncové nuly za desetinnou čárkou počítáme – celkem tedy 3 platné číslice (1, 0, 0).",
@@ -5322,10 +5322,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak správně zaokrouhlíme vypočtenou nejistotu 0,0111 podle pravidel uvedených v přednášce?",
         "options": [
-          "0,01",
           "0,02",
+          "0,011",
           "0,012",
-          "0,011"
+          "0,01"
         ],
         "correct": 2,
         "explanation": "První platná číslice je 1 (patří do skupiny 1–2), proto ponecháme dvě platné číslice a zaokrouhlíme nahoru: 0,0111 → 0,012.",
@@ -5343,8 +5343,8 @@ window.MT_TOPICS = [
         "question": "Jak správně zaokrouhlíme vypočtenou nejistotu 34,1 podle pravidel uvedených v přednášce?",
         "options": [
           "34",
-          "35",
           "3 × 10¹",
+          "35",
           "4 × 10¹"
         ],
         "correct": 3,
@@ -5364,8 +5364,8 @@ window.MT_TOPICS = [
         "options": [
           "l = 2,35 mm ± 0,6",
           "l = (2,35 ± 0,15) mm, k = 2, P ≈ 95 %",
-          "l = 2,35 mm ± 0,15 mm, k = 2",
-          "l = 2,35 mm ± 150 μm, k = 2"
+          "l = 2,35 mm ± 150 μm, k = 2",
+          "l = 2,35 mm ± 0,15 mm, k = 2"
         ],
         "correct": 0,
         "explanation": "Zápis „l = 2,35 mm ± 0,6“ je chybný, protože nelze sčítat délku v mm a bezrozměrnou relativní nejistotu (chybí znak % i údaj o U a k).",
@@ -5382,10 +5382,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "V domácí úloze o objemu válečku V = (490,9 ± 0,4) cm³ na kolik desetinných míst musíme dosadit konstantu π, abychom neovlivnili výsledek?",
         "options": [
-          "stačí 2 desetinná místa (3,14)",
-          "minimálně 4 desetinná místa (3,1415)",
           "stačí 3 desetinná místa (3,141)",
-          "minimálně 1 desetinné místo (3,1)"
+          "minimálně 4 desetinná místa (3,1415)",
+          "minimálně 1 desetinné místo (3,1)",
+          "stačí 2 desetinná místa (3,14)"
         ],
         "correct": 1,
         "explanation": "V přednášce je na str. 48 explicitně ukázáno, že při π = 3,14 vyjde 490,6 cm³ a při π = 3,141 vyjde 490,8 cm³; pro neovlivnění výsledku 490,9 cm³ je nutné min. π = 3,1415 (4 desetinná místa).",
@@ -6257,12 +6257,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kde je nutné posuzovat výsledný šum při hodnocení kvality měření?",
         "options": [
-          "V celém měřicím řetězci (od přicházejícího signálu přes detekci po zpracování)",
-          "Pouze na vstupních svorkách koncového měřicího přístroje",
-          "Výhradně v A/D převodníku při kvantování signálu",
-          "Pouze na výstupu zesilovače po filtraci"
+          "Na výstupu vstupního zesilovače po analogové filtraci",
+          "V převodníku ADC při kvantování vstupních vzorků",
+          "Na vstupních svorkách koncového měřicího přístroje",
+          "V celém měřicím řetězci od signálu po zpracování"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Přednáška výslovně zdůrazňuje, že výsledný šum je nutné posuzovat v celém měřicím řetězci, nikoli pouze v přístroji (např. pozadí signálu, detekce fotonů i elektronika zpracování).",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6277,12 +6277,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká fyzikální příčina stojí za vznikem fotonového výstřelového šumu při detekci slabého světla?",
         "options": [
-          "Tepelný pohyb molekul vzduchu před fotodiodou",
-          "Síťové rušení ze zásuvek 50 Hz",
+          "Elektromagnetické rušení ze síťového rozvodu 50 Hz",
+          "Kvantové fluktuace a diskrétní povaha světla",
           "Defekty krystalové mřížky v kovovém stínění",
-          "Kvantové fluktuace a diskrétní kvantová povaha světla"
+          "Tepelný pohyb molekul vzduchu před fotodiodou"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "I při stálém osvětlení kolísá počet zachycených fotonů v důsledku diskrétní kvantové povahy světla a kvantových fluktuací.",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6297,12 +6297,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který z následujících prostředků slouží typicky k omezení vnějšího šumu a rušení?",
         "options": [
-          "Stínění, filtrace, správné zemnění a odstup od zdroje",
-          "Zvýšení teploty rezistoru v předzesilovači",
-          "Zvýšení stejnosměrného proudu diodou",
-          "Rozšíření měřicího pásma na nekonečno"
+          "Zvýšení stejnosměrného proudu měřicí diodou",
+          "Stínění, filtrace, správné zemnění a odstup",
+          "Zvýšení provozní teploty vstupního rezistoru",
+          "Rozšíření vstupního pásma zesilovače na maximum"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "Vliv vnějšího šumu a rušení (síťové vedení, vysílače, jiskření) omezí odstup od zdroje, vhodné stínění, filtrace a správné zemnění.",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6317,9 +6317,9 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak charakterizujeme vzorkovaný signál podle spojitosti času a hodnot?",
         "options": [
-          "Spojitý čas a spojité hodnoty",
           "Spojitý čas a diskrétní hodnoty",
-          "Diskrétní čas (t = n·T_s) a spojité hodnoty",
+          "Spojitý čas a spojité hodnoty",
+          "Diskrétní čas a spojité hodnoty",
           "Diskrétní čas a diskrétní hodnoty"
         ],
         "correct": 2,
@@ -6337,12 +6337,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co znamená komplexní zápis signálu z(t) = I(t) + j·Q(t) v měřicí technice?",
         "options": [
-          "Sdružuje dvě reálné složky (I = Re{z}, Q = Im{z}), např. pro I/Q data z měření",
-          "Představuje výhradně imaginární šum bez reálné složky",
-          "Znamená signál s neperiodickým obdélníkovým průběhem",
-          "Označuje součet dvou nekorelovaných tepelných šumů"
+          "Vyjadřuje čistě imaginární šum bez reálné části",
+          "Označuje součet dvou nekorelovaných šumových dějů",
+          "Sdružuje dvě reálné složky, například I/Q data",
+          "Popisuje neperiodický obdélníkový signál v čase"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Komplexní zápis sdružuje dvě reálné složky I = Re{z} a Q = Im{z} (kde j² = −1), typicky u I/Q dat z měření.",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6357,12 +6357,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký vztah platí mezi počáteční fází φ_s v sinovém zápisu A·sin(ωt + φ_s) a fází φ_c v kosinovém zápisu A·cos(ωt + φ_c) pro tentýž harmonický signál?",
         "options": [
-          "φ_s = φ_c − π",
           "φ_s = φ_c + π/2",
+          "φ_s = 2·φ_c",
           "φ_s = φ_c − π/2",
-          "φ_s = 2·φ_c"
+          "φ_s = φ_c − π"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "Jelikož sin(α + π/2) = cos(α), platí pro stejný harmonický signál vztah φ_s = φ_c + π/2.",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6378,11 +6378,11 @@ window.MT_TOPICS = [
         "question": "Které frekvenční složky obsahuje amplitudové spektrum periodického obdélníkového signálu se střídou 50 % a nulovou střední hodnotou?",
         "options": [
           "Pouze základní frekvenci f_0",
+          "Pouze liché harmonické f_0, 3f_0, 5f_0, ...",
           "Všechny celočíselné násobky f_0, 2f_0, 3f_0, 4f_0, ...",
-          "Pouze sudé harmonické 2f_0, 4f_0, 6f_0, ...",
-          "Pouze liché harmonické f_0, 3f_0, 5f_0, ..."
+          "Pouze sudé harmonické 2f_0, 4f_0, 6f_0, ..."
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Symetrický obdélníkový signál se střídou 50 % a nulovou střední hodnotou se skládá výhradně z lichých harmonických složek f_0, 3f_0, 5f_0, ...",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6397,10 +6397,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "V jakých jednotkách se v katalogových listech součástek nejčastěji uvádí amplitudová spektrální hustota napěťového šumu e_n(f)?",
         "options": [
-          "V²/Hz",
+          "dBm/s",
           "W/Hz",
           "nV/√Hz",
-          "dBm/s"
+          "V²/Hz"
         ],
         "correct": 2,
         "explanation": "Napěťová PSD G⁺(f) má jednotku V²/Hz, zatímco její odmocnina — amplitudová spektrální hustota e_n(f) — má jednotku V/√Hz a v katalozích se běžně uvádí v nV/√Hz.",
@@ -6417,12 +6417,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co je pravda o souvislosti mezi efektivní hodnotou napětí šumu U_RMS a jeho směrodatnou odchylkou σ?",
         "options": [
-          "U_RMS = σ vždy, bez ohledu na střední hodnotu šumu",
           "U_RMS = σ², pokud je střední hodnota nulová",
-          "U_RMS = σ, pokud je střední hodnota šumu nulová",
-          "U_RMS a σ spolu nesouvisí, protože σ je frekvenční veličina"
+          "U_RMS a σ spolu nesouvisí, protože σ je frekvenční veličina",
+          "U_RMS = σ vždy, bez ohledu na střední hodnotu šumu",
+          "U_RMS = σ, pokud je střední hodnota šumu nulová"
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Efektivní hodnota napětí šumu U_RMS odpovídá směrodatné odchylce σ právě tehdy, má-li šum nulovou střední hodnotu.",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6437,12 +6437,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký typ šumu dobře aproximuje kvantizační šum ideálního A/D převodníku při splnění předpokladu nekorelovanosti se signálem?",
         "options": [
-          "Bílý šum s rovnoměrným rozložením amplitud",
-          "Blikavý šum (1/f) s exponenciálním rozdělením",
           "Růžový šum s normálním rozdělením",
+          "Blikavý šum (1/f) s exponenciálním rozdělením",
+          "Bílý šum s rovnoměrným rozložením amplitud",
           "Výstřelový šum s Poissonovým spektrem úměrným f²"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Bílý šum s rovnoměrným rozložením amplitud aproximuje kvantizační šum ideálního A/D převodníku za předpokladu nekorelovanosti šumu se signálem.",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6457,12 +6457,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co popisuje zkratka AWGN (Additive White Gaussian Noise)?",
         "options": [
-          "Šum, který se sčítá s užitečným signálem, má ploché frekvenční spektrum a normální rozdělení amplitud",
-          "Šum s frekvenční závislostí 1/f a rovnoměrným rozdělením amplitud",
-          "Multiplikativní šum vznikající výhradně na diodových přechodech",
-          "Deterministický harmonický signál s proměnnou fází"
+          "Šum s hustotou 1/f a rovnoměrným rozdělením amplitud",
+          "Deterministický harmonický signál s proměnnou fází",
+          "Aditivní šum s plochým spektrem a normálním rozdělením",
+          "Multiplikativní šum vznikající na diodových přechodech"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "AWGN znamená aditivní bílý Gaussův šum: „White“ určuje ploché spektrum ve frekvenci a „Gaussian“ normální rozdělení pravděpodobnosti okamžitých amplitud.",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6477,12 +6477,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Při pokojové teplotě T = 300 K je mezní kvantová frekvence kT/h ≈ 6,25 THz. Jaký je pokles tepelné PSD oproti klasickému Johnson–Nyquistovu vztahu v pásmu do 10 GHz?",
         "options": [
-          "Klesne na přibližně 58 % klasické hodnoty",
-          "Klesne přibližně o 10 %",
-          "Pokles je menší než 0,08 %, křivky se prakticky překrývají",
-          "Tepelný šum při 10 GHz zcela vymizí"
+          "Pokles je menší než 0,08 %, křivky splývají",
+          "Klesne přibližně na 58 % klasické hodnoty",
+          "Klesne přibližně o 10 % pod klasickou křivku",
+          "Tepelný šum nad 10 GHz prakticky vymizí"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "10 GHz = 0,01 THz ≪ 6,25 THz, takže v pásmu 0–10 GHz je pokles menší než 0,08 % (na 58 % klesne tepelná PSD při 300 K až na frekvenci 6,25 THz).",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6497,12 +6497,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je dostupný výkon tepelného šumu rezistoru do přizpůsobené zátěže při teplotě 27 °C (300,15 K) a šířce pásma B = 1 Hz?",
         "options": [
-          "4,14·10⁻¹³ W (≈ −93,8 dBm)",
-          "0,57 µW",
-          "1,38·10⁻²³ W",
-          "4,14·10⁻²¹ W (≈ −173,8 dBm)"
+          "4,14·10⁻²¹ W (−173,8 dBm)",
+          "4,14·10⁻¹³ W (−93,8 dBm)",
+          "1,38·10⁻²³ W (−198,6 dBm)",
+          "0,57 µW (−32,4 dBm)"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Ze vzorce P_n = kTB pro T = 300,15 K a B = 1 Hz vychází P_n = 4,14·10⁻²¹ W ≈ −173,8 dBm (hodnota −93,8 dBm platí až pro B = 100 MHz).",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6517,12 +6517,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak se změní efektivní hodnota výstřelového šumového proudu i_N = √(2eIB), jestliže střední proud polovodičem I vzroste 4× při nezměněné šířce pásma B?",
         "options": [
-          "Vzroste 4×",
-          "Vzroste 2×",
+          "Zůstane stejná, protože výstřelový šum nezávisí na proudu",
           "Klesne na polovinu",
-          "Zůstane stejná, protože výstřelový šum nezávisí na proudu"
+          "Vzroste 4×",
+          "Vzroste 2×"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Protože i_N = √(2eIB) je úměrné odmocnině ze středního proudu I, čtyřnásobné zvýšení proudu I zvýší efektivní šumový proud i_N právě dvakrát (zatímco výkon P_N vzroste 4×).",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6537,12 +6537,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak se změní celkový dominantní charakter vnitřního šumu polovodičové součástky při přechodu od velmi nízkých frekvencí k vyšším frekvencím?",
         "options": [
-          "Na nízkých frekvencích převládá tepelný šum, na vysokých roste 1/f šum",
-          "Na nízkých frekvencích převládá blikavý (1/f) šum, s rostoucí frekvencí klesá a převládne téměř stálý tepelný a výstřelový šum",
-          "Šumová hustota je na všech frekvencích nulová kromě mezní frekvence",
-          "Výstřelový šum klesá jako 1/f², takže na vysokých frekvencích zůstává jen blikavý šum"
+          "Na nízkých převládá výstřelový, na vysokých blikavý 1/f",
+          "Na nízkých převládá tepelný, na vysokých blikavý 1/f",
+          "Na všech frekvencích dominuje úzkopásmový rezonanční šum",
+          "Na nízkých převládá 1/f, na vysokých tepelný a výstřelový"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Blikavý (1/f) šum dominuje při nízkých frekvencích; se vzrůstající frekvencí slábne a nad mezní frekvencí převládne téměř konstantní tepelný a výstřelový šum.",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6557,12 +6557,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Na stejném rezistoru působí dva vzájemně nekorelované šumy s efektivními napětími U_1 = 3 µV a U_2 = 4 µV. Jaké je výsledné efektivní šumové napětí?",
         "options": [
-          "7 µV",
-          "5 µV",
           "3,5 µV",
-          "12 µV"
+          "12 µV",
+          "7 µV",
+          "5 µV"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Nekorelované šumy se sčítají ve výkonech (kvadrátech efektivních napětí): U_celk = √(3² + 4²) = √(9 + 16) = 5 µV.",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6577,12 +6577,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je šumový činitel F a šumové číslo F_dB zesilovače, má-li na vstupu SNR_in = 10⁶ (60 dB) a na výstupu SNR_out = 2,5·10⁵ (54 dB)?",
         "options": [
-          "F = 0,25 a F_dB = −6 dB",
           "F = 2 a F_dB = 3 dB",
+          "F = 4 a F_dB = 6 dB",
           "F = 6 a F_dB = 10 dB",
-          "F = 4 a F_dB = 6 dB"
+          "F = 0,25 a F_dB = −6 dB"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Šumový činitel je F = SNR_in / SNR_out = 10⁶ / (2,5·10⁵) = 4, což v decibelech dává F_dB = 10·log₁₀(4) = 6 dB (rozdíl 60 dB − 54 dB = 6 dB).",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -6597,12 +6597,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Které tvrzení o změně frekvence na vyšší hodnotu za účelem potlačení šumu v měření je přesné?",
         "options": [
-          "Vyšší frekvence úplně odstraní veškeré vnitřní šumy součástky",
-          "Vyšší frekvence může omezit blikavý (1/f) šum, ale neodstraní bílé šumové pozadí (tepelný a výstřelový šum)",
-          "Vyšší frekvence zvýší 1/f šum a potlačí tepelný šum",
-          "Frekvence nemá na žádný typ vnitřního šumu vliv"
+          "Vyšší frekvence omezí 1/f, ale ne bílý šumový základ",
+          "Frekvence mění poměr signálu, ale ne složky šumu",
+          "Vyšší frekvence potlačí všechny vnitřní šumy součástky",
+          "Vyšší frekvence zvýší 1/f šum a potlačí tepelný šum"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "Jak uvádí přehled vnitřních šumů na str. 27, vyšší frekvence může omezit 1/f šum, ale neodstraní šumové pozadí tvořené tepelným a výstřelovým šumem.",
         "ref": {
           "file": "04. Signály a šum v měření.pdf",
@@ -7558,9 +7558,9 @@ window.MT_TOPICS = [
         "question": "Jaká je přibližná špičková hodnota (amplituda) sinusového síťového napětí s efektivní hodnotou 230 V?",
         "options": [
           "325 V",
-          "230 V",
+          "460 V",
           "163 V",
-          "460 V"
+          "230 V"
         ],
         "correct": 0,
         "explanation": "Pro sinusový průběh platí U_AMP = √2 · U_ef ≈ 1,414 · 230 V ≈ 325 V.",
@@ -7577,12 +7577,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Proč se v elektrotechnice místo i používá pro imaginární jednotku písmeno j?",
         "options": [
-          "Protože písmeno i je obsazeno pro Eulerovo číslo",
-          "Protože písmeno i v elektrotechnice často označuje elektrický proud",
-          "Protože j znamená jmenovitou impedanci",
-          "Protože i platí pouze pro stejnosměrné obvody"
+          "Písmeno i je rezervováno pro Eulerovu konstantu",
+          "Písmeno j v oboru tradičně značí jmenovitý odpor",
+          "Písmeno i se užívá ve stejnosměrných obvodech",
+          "Písmeno i v elektrotechnice značí elektrický proud"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "V elektrotechnice se používá j (j² = −1), aby nedocházelo k záměně s označením proudu i.",
         "ref": {
           "file": "05__Impedanční_přizpůsobení.pdf",
@@ -7599,10 +7599,10 @@ window.MT_TOPICS = [
         "options": [
           "Exponenciální tvar",
           "Goniometrický tvar",
-          "Algebraický tvar",
-          "Logaritmický tvar"
+          "Logaritmický tvar",
+          "Algebraický tvar"
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Při sčítání a odčítání sčítáme či odčítáme reálné a imaginární složky zvlášť, což vyžaduje algebraický tvar Z = a + j·b.",
         "ref": {
           "file": "05__Impedanční_přizpůsobení.pdf",
@@ -7617,12 +7617,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je správný vztah pro impedanci ideálního kondenzátoru Z_C?",
         "options": [
-          "Z_C = j·ωC",
-          "Z_C = −j·ωC",
           "Z_C = j / (ωC)",
-          "Z_C = −j / (ωC) = 1 / (jωC)"
+          "Z_C = −j / (ωC)",
+          "Z_C = −j·ωC",
+          "Z_C = j·ωC"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Reaktance kondenzátoru je X_C = 1/(ωC) a jeho impedance je Z_C = −j·X_C = −j/(ωC) = 1/(jωC).",
         "ref": {
           "file": "05__Impedanční_přizpůsobení.pdf",
@@ -7638,9 +7638,9 @@ window.MT_TOPICS = [
         "question": "V laboratorní úloze s křemenným krystalem měříme napětí U_r = I·R na sériovém měřicím rezistoru. Čemu odpovídá ostrý vrchol na tomto grafu?",
         "options": [
           "Sériové rezonanci, kdy má impedance krystalu minimum",
-          "Sériové rezonanci, kdy má impedance krystalu maximum",
+          "Paralelní rezonanci, kdy je proud obvodem nulový",
           "Paralelní rezonanci, kdy má impedance krystalu minimum",
-          "Paralelní rezonanci, kdy je proud obvodem nulový"
+          "Sériové rezonanci, kdy má impedance krystalu maximum"
         ],
         "correct": 0,
         "explanation": "Napětí na sériovém rezistoru je úměrné proudu (U_r = I·R). Vrchol tedy značí maximum proudu a minimum impedance krystalu, což je sériová rezonance.",
@@ -7657,12 +7657,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je účinnost přenosu výkonu η ze stejnosměrného zdroje (U, R_i) do odporové zátěže při dosažení maximálního výkonu (R_L = R_i)?",
         "options": [
-          "100 %",
           "50 %",
           "75 %",
-          "25 %"
+          "25 %",
+          "100 %"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "Účinnost je η = R_L / (R_L + R_i); pro R_L = R_i je η = R_L / (2·R_L) = 0,5 = 50 %.",
         "ref": {
           "file": "05__Impedanční_přizpůsobení.pdf",
@@ -7678,9 +7678,9 @@ window.MT_TOPICS = [
         "question": "Zdroj má napětí naprázdno U = 20 V a vnitřní odpor R_i = 50 Ω. Jaký maximální výkon může dodat do odporové zátěže R_L?",
         "options": [
           "8 W",
-          "4 W",
+          "1 W",
           "2 W",
-          "1 W"
+          "4 W"
         ],
         "correct": 2,
         "explanation": "Při R_L = R_i = 50 Ω teče proud I_L = 20 / (50 + 50) = 0,2 A a výkon na zátěži je P_max = R_L·I_L² = 50 · 0,04 = 2 W (nebo U²/(4·R_i) = 400/200 = 2 W).",
@@ -7697,12 +7697,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Která aplikace je typickým příkladem proudového přizpůsobení (R_L ≪ R_i)?",
         "options": [
-          "Vstup digitálního osciloskopu",
           "Připojení mikrofonu k audio předzesilovači",
+          "Proudová smyčka 4–20 mA a LED driver",
           "Připojení antény k VF vysílači",
-          "Proudová smyčka 4–20 mA a LED driver"
+          "Vstup digitálního osciloskopu"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Proudové přizpůsobení (R_L ≪ R_i) udržuje téměř konstantní proud nezávislý na zátěži; typicky jde o LED drivery a průmyslovou proudovou smyčku 4–20 mA.",
         "ref": {
           "file": "05__Impedanční_přizpůsobení.pdf",
@@ -7717,12 +7717,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká musí být podle praktického pravidla pro napěťové přizpůsobení velikost R_L vůči R_i, aby chyba zatížením (pokles napětí) byla menší než 1 %?",
         "options": [
-          "R_L musí být alespoň 100× větší než R_i",
           "R_L musí být alespoň 10× větší než R_i",
-          "R_L musí být rovno R_i",
-          "R_L musí být alespoň 1000× menší než R_i"
+          "R_L musí být alespoň 100× větší než R_i",
+          "R_L musí být alespoň 1000× menší než R_i",
+          "R_L musí být rovno R_i"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "Při poměru R_L / R_i = 100 : 1 je relativní chyba zatížením −0,99 %, což je hranice použitelnosti pro chybu pod 1 %.",
         "ref": {
           "file": "05__Impedanční_přizpůsobení.pdf",
@@ -7757,10 +7757,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak se v koaxiálním kabelu s polyetylenem (ε_r ≈ 2,3) pohybuje elektromagnetická vlna a jaké je orientační zpoždění na metr délky?",
         "options": [
-          "Přibližně 1,0 c a zpoždění 3,3 ns/m",
           "Přibližně 0,33 c a zpoždění 10 ns/m",
+          "Přibližně 0,50 c a zpoždění 1 ns/m",
           "Přibližně 0,66 c a zpoždění 5 ns/m",
-          "Přibližně 0,50 c a zpoždění 1 ns/m"
+          "Přibližně 1,0 c a zpoždění 3,3 ns/m"
         ],
         "correct": 2,
         "explanation": "Rychlost šíření je v = c / √ε_r ≈ 0,66·c, čemuž odpovídá zpoždění signálu zhruba 5 ns/m (10 m kabel zpozdí signál asi o 50 ns).",
@@ -7777,8 +7777,8 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je přibližná vlnová délka λ a hranice λ/8 pro signál o frekvenci 100 MHz v polyetylenovém koaxiálním kabelu (v ≈ 0,66·c)?",
         "options": [
-          "λ ≈ 3 m, λ/8 ≈ 37,5 cm",
           "λ ≈ 19,8 cm, λ/8 ≈ 2,5 cm",
+          "λ ≈ 3 m, λ/8 ≈ 37,5 cm",
           "λ ≈ 198 m, λ/8 ≈ 24,7 m",
           "λ ≈ 1,98 m, λ/8 ≈ 24,7 cm"
         ],
@@ -7798,9 +7798,9 @@ window.MT_TOPICS = [
         "question": "Které dva primární parametry přenosového vedení popisují ztráty energie?",
         "options": [
           "R′ [Ω/m] a G′ [S/m]",
-          "L′ [H/m] a C′ [F/m]",
+          "C′ [F/m] a G′ [S/m]",
           "R′ [Ω/m] a L′ [H/m]",
-          "C′ [F/m] a G′ [S/m]"
+          "L′ [H/m] a C′ [F/m]"
         ],
         "correct": 0,
         "explanation": "Podélný odpor vodičů R′ a příčná svodová vodivost dielektrika G′ popisují ztráty, zatímco L′ a C′ popisují ukládání energie v polích.",
@@ -7817,12 +7817,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Proč se ve VF a měřicí technice standardně používá charakteristická impedance 50 Ω?",
         "options": [
-          "Je to hodnota s absolutně nejmenším možným útlumem kabelu",
-          "Je to kompromis mezi nejmenším útlumem (≈ 77 Ω) a největším přenositelným výkonem (≈ 30 Ω)",
-          "Odpovídá to impedanci kroucené dvojlinky Ethernetu",
-          "Je to maximální impedance, kterou lze vyrobit s polyetylenem"
+          "Shoduje se s impedancí kroucené dvojlinky LAN",
+          "Zajišťuje nejmenší dosažitelný měrný útlum kabelu",
+          "Je kompromis mezi min. útlumem a max. výkonem",
+          "Je horní mezí výroby s polyetylenovým dielektrikem"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Hodnota 50 Ω u koaxiálního kabelu se vzduchovým dielektrikem představuje technický kompromis mezi minimálním útlumem (≈ 77 Ω) a maximálním přenositelným výkonem (≈ 30 Ω).",
         "ref": {
           "file": "05__Impedanční_přizpůsobení.pdf",
@@ -7837,12 +7837,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Vedení o Z_0 = 50 Ω má na konci odraženou vlnu o velikosti ρ = 0,60. Kolik procent dopadajícího výkonu se odráží zpět?",
         "options": [
-          "60 %",
-          "6 %",
           "36 %",
-          "64 %"
+          "6 %",
+          "64 %",
+          "60 %"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "Podíl odraženého výkonu je ρ² = |Γ|² = 0,60² = 0,36, tedy 36 %.",
         "ref": {
           "file": "05__Impedanční_přizpůsobení.pdf",
@@ -7858,9 +7858,9 @@ window.MT_TOPICS = [
         "question": "Co znamená, když je útlum odrazu (Return Loss) větší než 20 dB?",
         "options": [
           "Odráží se více než 20 % výkonu",
+          "Odráží se téměř 100 % výkonu",
           "Odráží se přibližně 10 % výkonu",
-          "Vedení je v úplném zkratu a PSV → ∞",
-          "Odráží se méně než 1 % dopadajícího výkonu"
+          "Odráží se méně než 1 % výkonu"
         ],
         "correct": 3,
         "explanation": "Ze vztahu RL_dB = −10·log₁₀(|Γ|²) vyplývá, že při RL > 20 dB je podíl odraženého výkonu |Γ|² < 10⁻² = 1 %.",
@@ -7877,12 +7877,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Podél vedení naměříme dopadající amplitudu U_i = 2 V a odraženou amplitudu U_r = 1 V (tedy U_AMP,max = 3 V a U_AMP,min = 1 V). Jaký je poměr stojatých vln PSV?",
         "options": [
-          "PSV = 3",
-          "PSV = 2",
           "PSV = 1,5",
-          "PSV = 0,5"
+          "PSV = 0,5",
+          "PSV = 3",
+          "PSV = 2"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "PSV = U_AMP,max / U_AMP,min = (U_i + U_r) / (U_i − U_r) = (2 + 1) / (2 − 1) = 3 / 1 = 3 (přitom ρ = U_r / U_i = 0,5).",
         "ref": {
           "file": "05__Impedanční_přizpůsobení.pdf",
@@ -7897,10 +7897,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak se změní vstupní impedance Z_in ideálního bezeztrátového vedení, když jej na konci přizpůsobíme (Z_L = Z_0) a zdvojnásobíme jeho délku?",
         "options": [
-          "Zdvojnásobí se",
-          "Zůstane rovna Z_0 a nezávisí na délce vedení",
-          "Klesne na polovinu",
-          "Periodicky se mění mezi maximem a minimem s periodou λ/2"
+          "Zdvojnásobí se úměrně k délce",
+          "Zůstane rovna Z_0 beze změny",
+          "Klesne na poloviční hodnotu Z_0/2",
+          "Osciluje periodicky každých λ/2"
         ],
         "correct": 1,
         "explanation": "Při zakončení Z_L = Z_0 nevzniká odražená vlna (Γ = 0, PSV = 1) a vstupní impedance je rovna Z_in = Z_0 nezávisle na délce vedení. Na délce závisí až při nepřizpůsobení.",
@@ -8823,12 +8823,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Proč se těmto obvodům historicky říká „operační“ zesilovače?",
         "options": [
-          "Původně prováděly matematické operace v analogových počítačích (sčítání, odčítání, integraci)",
-          "Pracují výhradně jako logické operátory v číslicových obvodech",
-          "Vyžadují ruční operaci vyvážení před každým měřením",
-          "Byly vyvinuty výhradně pro operační paměti prvních počítačů"
+          "Sloužily jako operační paměť prvních řídicích jednotek",
+          "Plnily funkci logických operátorů v číslicové technice",
+          "Vyžadovaly ruční operaci vyvážení před každým měřením",
+          "Prováděly matematické operace v analogových počítačích"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Název pochází z využití v analogových počítačích, kde prováděly matematické operace jako sčítání, odčítání nebo integraci.",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -8843,12 +8843,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaké čtyři úlohy plní operační zesilovač při úpravě signálu mezi snímačem a A/D převodníkem?",
         "options": [
-          "Pouze usměrnění střídavého proudu, modulaci, vzorkování a kvantování",
-          "Galvanické oddělení transformátorem, násobení kmitočtu a digitální kódování",
-          "Generování hodinového signálu, převod na PWM a ukládání do paměti",
-          "Zesílení slabého signálu, impedanční přizpůsobení, filtraci šumu a posun stejnosměrné úrovně (offsetu)"
+          "Zesílení signálu, přizpůsobení, filtraci a posun DC úrovně",
+          "Galvanické oddělení, násobení kmitočtu, filtraci a kódování",
+          "Generování hodin, převod na PWM, zesílení a ukládání dat",
+          "Usměrnění střídavého proudu, modulaci, vzorkování a kvantování"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "V měřicím řetězci OZ zesiluje slabý signál (mV → volty pro ADC), zajišťuje impedanční přizpůsobení, filtruje šum a posouvá DC úroveň.",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -8863,12 +8863,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který vývod integrovaného OZ LM741 (v pouzdře DIP-8) slouží jako výstup a které piny jako neinvertující (+) a invertující (−) vstup?",
         "options": [
-          "Pin 6 je výstup, pin 3 je neinvertující vstup (+) a pin 2 je invertující vstup (−)",
           "Pin 1 je výstup, pin 2 je neinvertující vstup (+) a pin 3 je invertující vstup (−)",
-          "Pin 6 je výstup, pin 2 je neinvertující vstup (+) a pin 3 je invertující vstup (−)",
-          "Pin 8 je výstup, pin 7 je neinvertující vstup (+) a pin 4 je invertující vstup (−)"
+          "Pin 8 je výstup, pin 7 je neinvertující vstup (+) a pin 4 je invertující vstup (−)",
+          "Pin 6 je výstup, pin 3 je neinvertující vstup (+) a pin 2 je invertující vstup (−)",
+          "Pin 6 je výstup, pin 2 je neinvertující vstup (+) a pin 3 je invertující vstup (−)"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "U klasického LM741 v DIP-8 je pin 2 invertující vstup (−), pin 3 neinvertující vstup (+), pin 6 výstup, piny 7/4 napájení, 1/5 vyvážení offsetu a pin 8 nezapojený (NC).",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -8883,12 +8883,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "OZ bez zpětné vazby má otevřené zesílení A_o = 10⁵ V/V a meze výstupu ±12 V. Jaké bude výstupní napětí u_o pro vstupní napětí u_1(−) = 50 μV a u_2(+) = 60 μV?",
         "options": [
-          "+12 V (kladná saturace)",
-          "+1 V",
+          "+10 V",
           "−1 V",
-          "+10 V"
+          "+1 V",
+          "+12 V (kladná saturace)"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Rozdílové napětí je u_d = u_2 − u_1 = 60 μV − 50 μV = +10 μV. Výstupní napětí je u_o = A_o · u_d = 10⁵ · 10·10⁻⁶ = +1 V, což leží v lineární oblasti (±12 V).",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -8903,12 +8903,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je hodnota výstupní impedance Z_out a vstupního napěťového offsetu U_io u ideálního operačního zesilovače?",
         "options": [
-          "Z_out = ∞ Ω, U_io = 0 V",
-          "Z_out = 50 Ω, U_io = 1 mV",
           "Z_out = 0 Ω, U_io = 0 V",
-          "Z_out = 0 Ω, U_io = ∞ V"
+          "Z_out = 0 Ω, U_io = ∞ V",
+          "Z_out = 50 Ω, U_io = 1 mV",
+          "Z_out = ∞ Ω, U_io = 0 V"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "Ideální OZ se chová jako ideální řízený zdroj napětí (Z_out = 0 Ω) a má nulovou vstupní napěťovou nesymetrii (U_io = 0 V).",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -8923,12 +8923,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "U zesilovače se zápornou zpětnou vazbou vracíme desetinu výstupního napětí (β = 0,1). Jaké bude přibližné zesílení uzavřené smyčky A_CL při velmi velkém vlastním zesílení A_o (β·A_o ≫ 1)?",
         "options": [
+          "10",
           "0,1",
-          "1",
           "100",
-          "10"
+          "1"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Při β·A_o ≫ 1 platí A_CL ≈ 1 / β = 1 / 0,1 = 10.",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -8945,10 +8945,10 @@ window.MT_TOPICS = [
         "options": [
           "R_1 + R_2",
           "R_2",
-          "∞ Ω (nekonečnou)",
-          "R_1"
+          "R_1",
+          "∞ Ω (nekonečnou)"
         ],
-        "correct": 3,
+        "correct": 2,
         "explanation": "Protože na invertujícím vstupu (−) vzniká virtuální zem (u_− = u_+ = 0 V), vidí vstupní zdroj napětí u_1 pouze odpor R_1 připojený k virtuální zemi: Z_in = R_1.",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -8983,10 +8983,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Chcete ze signálu vytvořit zesilovač s jednotkovým zesílením, fázovým posunem 0° a maximální vstupní impedancí. Jaké hodnoty R_1 a R_2 zvolíte v neinvertujícím zapojení, abyste získali napěťový sledovač?",
         "options": [
-          "R_2 = ∞ (rozpojeno) a R_1 = 0 Ω (zkrat)",
-          "R_2 = 0 Ω (zkrat) a R_1 → ∞ (rozpojeno)",
-          "R_1 = R_2 = 10 kΩ",
-          "R_2 = 10 kΩ a R_1 = 0 Ω (zkrat)"
+          "R_2 = 10 kΩ, R_1 = 0 Ω (zkrat)",
+          "R_2 = 0 Ω (zkrat), R_1 → ∞ (rozpojeno)",
+          "R_1 = 10 kΩ, R_2 = 10 kΩ (shodné)",
+          "R_2 = ∞ (rozpojeno), R_1 = 0 Ω (zkrat)"
         ],
         "correct": 1,
         "explanation": "V neinvertujícím zapojení A_CL = 1 + R_2/R_1 získáme A_CL = 1 zkratováním R_2 (R_2 = 0 Ω) a rozpojením R_1 (R_1 → ∞), čímž vznikne 100% záporná zpětná vazba.",
@@ -9003,12 +9003,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Proč se ve sčítacím invertujícím zesilovači jednotlivé napěťové vstupy vzájemně neovlivňují?",
         "options": [
-          "Díky virtuální zemi na invertujícím vstupu (−), který má u ideálního OZ nulový potenciál",
-          "Protože každý vstup je galvanicky oddělen optočlenem",
-          "Protože vstupy jsou připojeny na neinvertující vstup (+), kde je nekonečný odpor",
-          "Protože kondenzátor ve zpětné vazbě odděluje stejnosměrné složky"
+          "Protože vstupy oddělují integrované optočleny",
+          "Protože zpětnovazební kondenzátor blokuje DC",
+          "Protože neinvertující vstup má vysokou impedanci",
+          "Díky virtuální zemi na invertujícím vstupu OZ"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Sčítací uzel na svorce (−) je na potenciálu virtuální země (0 V), takže proud každého vstupu i_k = u_k/R_k závisí jen na jeho vlastním napětí a odporu.",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -9024,11 +9024,11 @@ window.MT_TOPICS = [
         "question": "Jaká podmínka musí platit pro rezistory diferenčního zesilovače, aby ideálně potlačoval souhlasnou složku a platilo u_o = (R_2/R_1)·(u_2 − u_1)?",
         "options": [
           "R_1 + R_2 = R_3 + R_4",
-          "R_1 · R_2 = R_3 · R_4",
           "R_1 · R_4 = R_2 · R_3",
+          "R_1 · R_2 = R_3 · R_4",
           "R_1 = R_2 = R_3 ≠ R_4"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "Souhlasná složka se vyruší právě tehdy, jsou-li poměry odporů shodné: R_2/R_1 = R_4/R_3, tedy R_1 · R_4 = R_2 · R_3.",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -9043,12 +9043,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký průběh výstupního napětí dostaneme na ideálním invertujícím integrátoru, přivedeme-li na vstup obdélníkový signál?",
         "options": [
-          "Diracovy impulzy na hranách",
-          "Trojúhelníkový signál",
+          "Obdélníkový signál posunutý o 180°",
           "Parabolický signál",
-          "Obdélníkový signál posunutý o 180°"
+          "Diracovy impulzy na hranách",
+          "Trojúhelníkový signál"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Integrací konstantního kladného napětí výstup lineárně klesá a při záporném vstupu lineárně roste — z obdélníku tak vzniká trojúhelníkový průběh.",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -9065,8 +9065,8 @@ window.MT_TOPICS = [
         "options": [
           "Kladný Diracův impulz",
           "Záporný Diracův impulz",
-          "Lineárně rostoucí rampa",
-          "Nulové napětí, protože derivace skoku je nula"
+          "Nulové napětí, protože derivace skoku je nula",
+          "Lineárně rostoucí rampa"
         ],
         "correct": 1,
         "explanation": "Pro derivátor platí u_o = −R·C·du_1/dt. Na vzestupné hraně je du_1/dt → +∞, takže zásluhou inverzního znaménka mínus vznikne záporný impulz (na sestupné hraně naopak kladný).",
@@ -9083,12 +9083,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Které zapojení OZ je nejvhodnější pro převod proudu z fotodiody na výstupní napětí?",
         "options": [
-          "Převodník napětí na proud",
           "Napěťový sledovač",
           "Transimpedanční zesilovač",
+          "Převodník napětí na proud",
           "Oscilátor s Wienovým článkem"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "Transimpedanční zesilovač převádí vstupní proud na výstupní napětí a používá se typicky k vyhodnocení proudu z fotodiody.",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -9103,8 +9103,8 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je sklon poklesu amplitudové frekvenční charakteristiky jednopólového modelu OZ daleko za mezní frekvencí f_c?",
         "options": [
-          "−3 dB / dekádu",
           "−6 dB / dekádu",
+          "−3 dB / dekádu",
           "−40 dB / dekádu",
           "−20 dB / dekádu"
         ],
@@ -9123,12 +9123,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Operační zesilovač má GBW = 2 MHz. Jaká bude přibližná šířka pásma BW neinvertujícího zapojení se zesílením A_CL = 20?",
         "options": [
-          "40 MHz",
           "100 kHz",
+          "40 MHz",
           "10 kHz",
           "2 MHz"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "V jednopólovém modelu platí BW = GBW / A_CL = 2 MHz / 20 = 100 kHz.",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -9143,12 +9143,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Proč nestačí jednobodová kalibrace nuly k dlouhodobému odstranění chyby způsobené vstupním napěťovým offsetem OZ?",
         "options": [
-          "Protože jednobodová kalibrace nekompenzuje teplotní drift offsetu při změně teploty",
-          "Protože vstupní offset se mění náhodně pouze podle frekvence 1/f",
-          "Protože po kalibraci vzroste klidový proud I_q na dvojnásobek",
-          "Protože výstupní impedance OZ po kalibraci stoupne na 1 MΩ"
+          "Zvyšuje klidový napájecí proud na dvojnásobek",
+          "Nekompenzuje náhodný posun vlivem 1/f šumu",
+          "Nekompenzuje teplotní drift vstupního offsetu",
+          "Zvyšuje výstupní impedanci obvodu nad 1 MΩ"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Jednobodová kalibrace odstraní pouze počáteční chybu při dané teplotě, ale nedokáže kompenzovat změny offsetu s teplotou (teplotní drift).",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -9163,12 +9163,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký parametr katalogu OZ udává schopnost obvodu potlačit vliv změn napájecího napětí na výstup?",
         "options": [
+          "V_CM",
           "CMRR",
           "THD+N",
-          "PSRR",
-          "V_CM"
+          "PSRR"
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "PSRR (Power Supply Rejection Ratio) udává, jak dobře OZ potlačuje změny napájecího napětí na výstupu. CMRR potlačuje souhlasný signál na vstupech.",
         "ref": {
           "file": "06. Operační zesilovače.pdf",
@@ -10168,12 +10168,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou hlavní úlohu plní antialiasingový filtr v převodním řetězci?",
         "options": [
-          "Před ADC omezuje pásmo signálu a potlačuje složky, které by se při vzorkování promítly do měřeného pásma.",
-          "Za DAC vyhlazuje schodovitý průběh a odstraňuje vysokofrekvenční složky.",
-          "Uvnitř SAR ADC udržuje konstantní napětí na kondenzátoru během převodu.",
-          "Převádí teploměrový kód komparátorů na binární výstupní slovo."
+          "V SAR ADC drží konstantní napětí během převodu.",
+          "Před ADC omezuje pásmo a brání vzniku aliasingu.",
+          "Za DAC vyhlazuje schodovitý výstupní průběh signálu.",
+          "Převádí teploměrový kód komparátorů na binární."
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "Antialiasingový filtr se řadí před A/D převodník, aby omezil horní frekvenci vstupního signálu a zabránil vzniku aliasingu při vzorkování.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10188,12 +10188,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Které tvrzení přesně vystihuje omezení vnášená prvními dvěma fázemi A/D převodu?",
         "options": [
+          "Kódování omezuje rozlišení v čase a vzorkování určuje šířku kvantizačního kroku.",
           "Vzorkování omezuje rozlišení hodnoty a kvantování omezuje rozlišení v čase.",
           "Vzorkování omezuje rozlišení v čase a kvantování omezuje rozlišení hodnoty.",
-          "Kódování omezuje rozlišení v čase a vzorkování určuje šířku kvantizačního kroku.",
           "Ani vzorkování, ani kvantování nezavádějí žádné omezení, chybu způsobuje jen kódování."
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Vzorkování odečítá signál jen v diskrétních okamžicích (omezuje časové rozlišení), zatímco kvantování zaokrouhluje na konečný počet úrovní (omezuje rozlišení hodnoty).",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10208,12 +10208,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak zní Nyquistův–Shannonův vzorkovací teorém pro ideální rekonstrukci signálu s nejvyšší frekvencí f_max?",
         "options": [
-          "Vzorkovací frekvence musí být rovna f_s = f_max / 2.",
-          "Vzorkovací perioda musí být T_s > 2 / f_max.",
-          "Vzorkovací frekvence musí být vyšší než dvojnásobek nejvyšší frekvence signálu: f_s > 2·f_max.",
-          "Vzorkovací frekvence musí být menší než Nyquistova frekvence f_N."
+          "Vzorkovací frekvence má být pod Nyquistovou f_N.",
+          "Vzorkovací frekvence má být rovna f_s = f_max / 2.",
+          "Vzorkovací perioda má splňovat T_s > 2 / f_max.",
+          "Vzorkovací frekvence musí splňovat f_s > 2·f_max."
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Podle Nyquistova–Shannonova (Shannonova–Kotelnikovova) teorému musí platit f_s > 2·f_max, přičemž f_N = f_s / 2 je horní mez pásma bez aliasingu.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10228,12 +10228,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Původní sinusový signál o frekvenci 8 Hz vzorkujeme nedostatečnou vzorkovací frekvencí f_s = 10 Hz. Jaké zdánlivé frekvenci budou odebrané vzorky odpovídat?",
         "options": [
-          "4 Hz",
-          "8 Hz",
+          "2 Hz",
           "18 Hz",
-          "2 Hz"
+          "8 Hz",
+          "4 Hz"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Při f_s = 10 Hz < 2 · 8 Hz dojde k aliasingu; vzorky 8Hz signálu se přesně shodují se zdánlivým průběhem o frekvenci |10 − 8| = 2 Hz.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10248,12 +10248,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co je důsledkem ideálního rovnoměrného vzorkování v kmitočtové oblasti (spektru Y_s(f))?",
         "options": [
-          "Vznikají periodické kopie původního spektra Y(f) posunuté o celočíselné násobky vzorkovací frekvence f_s.",
-          "Původní spektrum se zúží na polovinu a posune se kolem stejnosměrné složky.",
-          "Všechny frekvence nad f_s/2 automaticky zaniknou bez nutnosti filtrace.",
-          "Spektrum se změní na jedinou diskrétní čáru na kmitočtu f_s."
+          "Spektrum se zúží na polovinu kolem DC složky.",
+          "Vznikají periodické kopie spektra po násobcích f_s.",
+          "Spektrum přejde v jedinou čáru na kmitočtu f_s.",
+          "Složky nad f_s/2 zaniknou bez analogové filtrace."
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "Násobení signálu sledem Diracových impulzů s periodou T_s vede ke vzniku periodických kopií spektra Y_s(f) = (1/T_s)·Σ Y(f − m·f_s).",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10268,9 +10268,9 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je přibližný kvantizační krok Q 16bitového A/D převodníku pro vstupní napěťový rozsah 0 až 8 V?",
         "options": [
-          "31 mV",
-          "120 μV",
           "477 nV",
+          "120 μV",
+          "31 mV",
           "1,142 V"
         ],
         "correct": 1,
@@ -10288,12 +10288,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kdy se při výpočtu kvantizačního kroku Q z rozpětí E používá ve jmenovateli (2^n − 1) namísto 2^n?",
         "options": [
-          "Vždy u bipolárních A/D převodníků se symetrickým rozsahem.",
-          "Pouze tehdy, když převodník používá obvod S/H s kondenzátorem.",
-          "Pokud rozpětí E přímo spojuje první a poslední z 2^n reprezentovaných úrovní (mezi nimi je 2^n − 1 rozestupů).",
-          "Pouze u Sigma-delta převodníků po provedení decimace."
+          "U převodníků Sigma-delta po provedení decimace.",
+          "Pokud rozpětí E leží mezi krajními z 2^n úrovní.",
+          "U bipolárních ADC se symetrickým vstupním rozsahem.",
+          "U převodníků vybavených obvodem S/H s kondenzátorem."
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "Standardní krok šířky intervalu ADC je Q = E / 2^n; pokud však E představuje vzdálenost mezi první a poslední z 2^n diskrétních úrovní, leží mezi nimi 2^n − 1 rozestupů a Q = E / (2^n − 1).",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10308,12 +10308,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je mez kvantizační chyby e_Q(MAX) ideálního rovnoměrného A/D převodníku se zaokrouhlováním a bez přebuzení?",
         "options": [
-          "± 2·Q",
           "0 až +Q",
           "± Q / √12",
-          "± Q / 2"
+          "± Q / 2",
+          "± 2·Q"
         ],
-        "correct": 3,
+        "correct": 2,
         "explanation": "Při zaokrouhlování k nejbližší kvantizační úrovni o rozestupu Q (1 LSB) nepřesáhne chyba polovinu kroku na každou stranu, tedy ±Q/2.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10328,12 +10328,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je hlavní účel techniky ditheringu u A/D převodníků?",
         "options": [
-          "Záměrné přidání vhodného šumu před kvantováním k rozptýlení systematických projevů kvantování; s průměrováním může zpřesnit odhad i pod 1 LSB.",
-          "Zvýšení vzorkovací frekvence nad Nyquistovu mez bez použití hodin.",
-          "Odstranění tepelného a 1/f šumu ze senzoru před zesílením.",
-          "Kompenzace offsetu operačního zesilovače v obvodu dvojí integrace."
+          "Odstranění tepelného a 1/f šumu ještě před vstupem.",
+          "Zvýšení vzorkovací frekvence nad Nyquistovu mez.",
+          "Přidání šumu rozptýlí systematické chyby kvantování.",
+          "Kompenzace offsetu zesilovače u dvojí integrace."
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Dithering přidá před kvantováním vhodně zvolený šum, čímž potlačí systematické zkreslení (např. pruhování či skokové chyby) a umožní průměrováním odhadnout hodnotu i pod 1 LSB.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10348,12 +10348,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je efektivní hodnota kvantizační chyby U_eQ(RMS) pro rovnoměrně rozdělenou chybu v intervalu ⟨−Q/2, Q/2)?",
         "options": [
-          "Q / 2",
-          "Q / √12",
+          "Q / √2",
           "Q² / 12",
-          "Q / √2"
+          "Q / 2",
+          "Q / √12"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Rozptyl rovnoměrné chyby s nulovou střední hodnotou na intervalu šířky Q je σ² = Q²/12, z čehož odmocninou plyne efektivní hodnota U_eQ(RMS) = Q / √12.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10370,10 +10370,10 @@ window.MT_TOPICS = [
         "options": [
           "60,2 dB",
           "72,2 dB",
-          "74,0 dB",
-          "98,1 dB"
+          "98,1 dB",
+          "74,0 dB"
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Dosazením n = 12 do vztahu SNR_dB = 6,02·n + 1,76 získáme 6,02 · 12 + 1,76 = 72,24 + 1,76 = 74,0 dB.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10388,12 +10388,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je zásadní rozdíl mezi metrikami SNR a SINAD při hodnocení reálného A/D převodníku?",
         "options": [
-          "SINAD se udává v bitech, zatímco SNR pouze v procentech.",
-          "SNR zahrnuje i stejnosměrnou složku signálu, kdežto SINAD ji zesiluje.",
-          "SNR platí pouze pro D/A převodníky, SINAD jen pro Flash ADC.",
-          "SNR harmonické zkreslení vynechává, zatímco SINAD porovnává základní složku se součtem šumu i harmonického zkreslení."
+          "SNR nezahrnuje zkreslení, SINAD zahrnuje šum i zkreslení.",
+          "SINAD se udává v bitech, zatímco SNR se udává v procentech.",
+          "SNR platí pro D/A převodníky, SINAD jen pro Flash ADC.",
+          "SNR zahrnuje DC složku signálu, kdežto SINAD ji zesiluje."
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "SINAD_dB = 10·log₁₀(P₁ / (P_N + P_D)) zahrnuje jak šum P_N, tak harmonické zkreslení P_D, a slouží proto jako podklad pro výpočet efektivního počtu bitů ENOB.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10408,12 +10408,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kolik komparátorů potřebuje klasický paralelní (Flash) A/D převodník s rozlišením 8 bitů?",
         "options": [
-          "255",
-          "256",
           "8",
-          "16"
+          "256",
+          "16",
+          "255"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Pro n-bitový převod potřebuje klasický Flash ADC m = 2^n − 1 komparátorů; pro n = 8 je to 2⁸ − 1 = 255 komparátorů.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10430,8 +10430,8 @@ window.MT_TOPICS = [
         "options": [
           "12×",
           "64×",
-          "6×",
-          "4096×"
+          "4096×",
+          "6×"
         ],
         "correct": 1,
         "explanation": "První stupeň určí horních 6 bitů, takže reziduum je třeba zesílit 2⁶ = 64×, aby plně využilo vstupní rozsah druhého 6bitového stupně.",
@@ -10448,12 +10448,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co je výsledkem binárního hledání u 4bitového SAR převodníku pro vstupní napětí U_in = 0,66·U_ref?",
         "options": [
-          "1001₂ (9)",
-          "1011₂ (11)",
           "1010₂ (10)",
-          "1100₂ (12)"
+          "1011₂ (11)",
+          "1100₂ (12)",
+          "1001₂ (9)"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "Postupně: 1000 (0,50 ≤ 0,66 → 1), 1100 (0,75 > 0,66 → 0), 1010 (0,625 ≤ 0,66 → 1), 1011 (0,6875 > 0,66 → 0), tedy výsledek 1010₂ = 10.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10468,12 +10468,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Proč je integrační A/D převodník s dvojí integrací oblíbený v přesných digitálních multimetrech?",
         "options": [
-          "Dosahuje vzorkovací rychlosti v řádu GS/s při nulové latenci.",
-          "Nevyžaduje žádné referenční napětí ani hodinový signál.",
-          "Převod provádí vždy během jediného hodinového taktu pomocí 2^n komparátorů.",
-          "Hodnoty R a C se v poměru dob T₂/T₁ vykrátí a vhodná doba integrace účinně potlačuje rušení 50/60 Hz."
+          "Nepotřebuje referenční zdroj napětí ani hodinový takt.",
+          "Dosahuje rychlosti v řádu GS/s při minimální latenci.",
+          "Vykrátí R a C a potlačuje rušení sítě 50/60 Hz.",
+          "Převádí v jednom taktu pomocí soustavy 2^n komparátorů."
         ],
-        "correct": 3,
+        "correct": 2,
         "explanation": "U dvojí integrace se R a C v obou fázích vykrátí (T₂ = T₁·U_in/U_ref) a volbou T₁ jako násobku periody sítě se účinně potlačí síťový brum 50/60 Hz.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -10490,8 +10490,8 @@ window.MT_TOPICS = [
         "options": [
           "+0,5 · U_ref",
           "+0,75 · U_ref",
-          "−0,5 · U_ref",
-          "+0,25 · U_ref"
+          "+0,25 · U_ref",
+          "−0,5 · U_ref"
         ],
         "correct": 0,
         "explanation": "Podle vztahu U_in ≈ (2p − 1)·U_ref pro p = 0,75 dostáváme (2·0,75 − 1)·U_ref = +0,5·U_ref (při 50 % jedniček je U_in = 0 V, při 25 % jedniček je −0,5·U_ref).",
@@ -10508,12 +10508,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou hlavní předností se vyznačuje D/A převodník s rezistorovým řetězcem (2^N stejných odporů a multiplexer)?",
         "options": [
-          "Potřebuje pro 10 bitů pouze 20 rezistorů a žádný oddělovací zesilovač.",
           "Jeho výstup je ze své podstaty zaručeně monotónní.",
-          "Převádí vstupní kód pomocí pulzně šířkové modulace bez odporů.",
-          "Nevyžaduje referenční napětí U_ref."
+          "Potřebuje pro 10 bitů pouze 20 rezistorů a žádný oddělovací zesilovač.",
+          "Nevyžaduje referenční napětí U_ref.",
+          "Převádí vstupní kód pomocí pulzně šířkové modulace bez odporů."
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "Odbočky mezi 2^N sériově zapojenými stejnými rezistory mají zaručeně rostoucí potenciál, takže výstup je monotónní; počet prvků však roste s 2^N a zátěž obvykle odděluje sledovač.",
         "ref": {
           "file": "07. AD-DA převodníky.pdf",
@@ -11410,10 +11410,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak mění lineární časově invariantní (LTI) kmitočtový filtr jednotlivou sinusovou složku vstupního signálu?",
         "options": [
-          "Mění její kmitočet a amplitudu, fázi ponechává beze změny",
-          "Mění pouze její kmitočet, amplitudu a fázi zachovává",
-          "Mění její amplitudu a fázi, ale její kmitočet zůstává stejný",
-          "Přidává k ní nové harmonické složky sudých řádů"
+          "Mění její amplitudu a přidává sudé harmonické",
+          "Mění její kmitočet a fázi, amplitudu zachovává",
+          "Mění její amplitudu a fázi, kmitočet zachovává",
+          "Mění její kmitočet a amplitudu, fázi zachovává"
         ],
         "correct": 2,
         "explanation": "LTI filtr každé sinusové složce změní amplitudu a fázi, její kmitočet však zůstává stejný.",
@@ -11430,12 +11430,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je hlavní úloha anti-aliasingového filtru zařazeného před A/D převodníkem?",
         "options": [
-          "Potlačit složky, které by se při vzorkování promítly do měřeného pásma",
-          "Vyhladit stupňovitý průběh vzniklý při D/A převodu s podržením",
-          "Převést spojitý signál na posloupnost číslicových vzorků",
-          "Zvýšit vzorkovací kmitočet A/D převodníku na dvojnásobek"
+          "Zdvojnásobit efektivní vzorkovací kmitočet převodníku",
+          "Převést spojitý signál na posloupnost číslic vzorků",
+          "Vyhladit schody vzniklé na výstupu D/A převodníku",
+          "Potlačit složky způsobující aliasing při vzorkování"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Anti-aliasingový filtr před ADC omezuje pásmo signálu a potlačuje složky, které by se při vzorkování promítly do měřeného pásma.",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -11450,12 +11450,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak se nazývá filtr zařazený za D/A převodníkem v měřicím řetězci?",
         "options": [
-          "Anti-aliasingový filtr",
-          "Rekonstrukční filtr",
+          "Spínaný předfiltr",
           "Selektivní voltmetr",
-          "Spínaný předfiltr"
+          "Rekonstrukční filtr",
+          "Anti-aliasingový filtr"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Za D/A převodníkem je zapojen rekonstrukční filtr, který potlačuje spektrální složky vzniklé při D/A převodu a vyhlazuje výstupní průběh.",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -11470,12 +11470,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "V příkladu rozkladu obdélníkového signálu do Fourierovy řady (c_0 = 0, c_n = 4/(nπ), φ_n = −90°) platí pro sudé a liché harmonické složky:",
         "options": [
-          "Nenulovou amplitudu mají pouze sudé harmonické složky",
           "Všechny harmonické složky mají stejnou amplitudu c_n = 1",
+          "Nenulovou amplitudu mají pouze lichá n; pro sudá n je amplituda nulová",
           "Sudé harmonické složky mají fázi +90° a stejnou amplitudu jako liché",
-          "Nenulovou amplitudu mají pouze lichá n; pro sudá n je amplituda nulová"
+          "Nenulovou amplitudu mají pouze sudé harmonické složky"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "U uvedeného obdélníkového průběhu jsou přítomny pouze liché harmonické složky (1f_0, 3f_0, 5f_0…), zatímco pro sudá n je amplituda nulová.",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -11490,10 +11490,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak pracuje číslicový filtr popsaný diferenční rovnicí y[n] = b_0·x[n] + b_1·x[n−1] + b_2·x[n−2] + b_3·x[n−3] se stejnými vahami b_0 = b_1 = b_2 = b_3 = 1/4?",
         "options": [
-          "Realizuje rezonanční pásmovou zádrž pro odstranění 50 Hz",
-          "Vytváří průměr čtyř posledních vzorků, který vyhlazuje rychlé změny signálu",
-          "Zesiluje rychlé změny signálu čtyřnásobným diferencováním",
-          "Zpracovává přímo spojité napětí bez nutnosti vzorkování"
+          "Zesiluje rychlé skoky čtyřnásobným diferencováním",
+          "Tvoří klouzavý průměr posledních čtyř vzorků signálu",
+          "Tvoří rezonanční pásmovou zádrž na síťovém kmitočtu",
+          "Zpracovává přímo spojité napětí bez vzorkování"
         ],
         "correct": 1,
         "explanation": "Stejné váhy 1/4 vytvoří klouzavý průměr čtyř posledních vzorků, čímž vyhlazují rychlé změny signálu.",
@@ -11510,12 +11510,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je hlavní nevýhoda přímého řazení pasivních RC článků za sebou pro dosažení vyššího řádu filtru?",
         "options": [
-          "Jednotlivé články se navzájem zatěžují",
           "Vyžadují symetrické napájecí napětí pro každý článek",
           "Dochází u nich k aliasingu a průniku hodinového signálu",
-          "Obsahují cívky s vysokými ztrátami a parazitní rezonancí"
+          "Obsahují cívky s vysokými ztrátami a parazitní rezonancí",
+          "Jednotlivé články se navzájem zatěžují"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "U pasivních RC filtrů lze sice skládat vyšší řády, ale jednotlivé články se při přímém propojení vzájemně zatěžují.",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -11530,12 +11530,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co je typickým rizikem u analogových filtrů realizovaných pomocí spínaných kapacitorů (ASC / SC)?",
         "options": [
-          "Nutnost použití rozměrných cívek a dutinových rezonátorů",
-          "Nemožnost integrace do monolitických integrovaných obvodů",
-          "Aliasing a průnik hodinového (taktovacího) signálu",
-          "Nemožnost přeladění mezního kmitočtu bez výměny rezistorů"
+          "Nemožnost integrace do křemíkových obvodů",
+          "Nemožnost změny kmitočtu bez výměny rezistorů",
+          "Nutnost použití rozměrných cívek a rezonátorů",
+          "Aliasing a průnik taktovacího signálu hodin"
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Filtry se spínanými kapacitory se snadno integrují a ladí taktováním, ale jejich rizikem je aliasing a průnik hodin.",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -11550,10 +11550,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakému poměru amplitud A = U_out / U_in odpovídá hodnota přibližně −3 dB?",
         "options": [
-          "A = 0,1 (10 % amplitudy)",
-          "A = 0,5 (50 % amplitudy)",
-          "A = 1,0 (100 % amplitudy)",
-          "A = 1/√2 ≈ 0,707 (70,7 % amplitudy)"
+          "A = 1,000 (100 %)",
+          "A = 0,100 (10,0 %)",
+          "A = 0,500 (50,0 %)",
+          "A = 0,707 (70,7 %)"
         ],
         "correct": 3,
         "explanation": "Ze vztahu A_dB = 20·log₁₀(1/√2) vychází přibližně −3 dB, což odpovídá 70,7 % vstupní amplitudy.",
@@ -11570,12 +11570,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký poměr kmitočtů představuje na logaritmické ose jedna oktáva?",
         "options": [
-          "Desetinásobek kmitočtu (10×)",
-          "Dvojnásobek kmitočtu (2×)",
+          "Odmocninu ze dvou (√2×)",
           "Trojnásobek kmitočtu (3×)",
-          "Odmocninu ze dvou (√2×)"
+          "Dvojnásobek kmitočtu (2×)",
+          "Desetinásobek kmitočtu (10×)"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Oktáva je dvojnásobek kmitočtu (např. 100 až 200 Hz), zatímco dekáda je desetinásobek kmitočtu.",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -11590,10 +11590,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak jsou na kmitočtové ose uspořádány hranice zádržného (ω_s) a propustného (ω_p) pásma u horní propusti (HP)?",
         "options": [
-          "ω_s < ω_p, přenos s rostoucí ω v přechodovém pásmu roste",
-          "ω_p < ω_s, přenos s rostoucí ω v přechodovém pásmu klesá",
-          "ω_s = ω_p, přechodové pásmo u horní propusti neexistuje",
-          "ω_c leží vždy pod ω_s v zádržném pásmu"
+          "ω_s < ω_p, přenos v přechodu s ω roste",
+          "ω_p < ω_s, přenos v přechodu s ω klesá",
+          "ω_s = ω_p, přechodové pásmo nevzniká",
+          "ω_c leží níže než ω_s v pásmu útlumu"
         ],
         "correct": 0,
         "explanation": "U horní propusti leží zádržné pásmo pod ω_s a propustné pásmo nad ω_p, tedy ω_s < ω_p, a přenos v přechodovém pásmu s rostoucí ω roste.",
@@ -11610,12 +11610,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "V příkladu Butterworthovy dolní propusti 4. řádu (f_c = 2,5 Hz) klesla rušivá složka 10 Hz z 2 V na 7,8 mV. Jaký útlum v dB to představuje?",
         "options": [
-          "20,0 dB",
           "24,1 dB",
           "48,2 dB",
-          "61,4 dB"
+          "61,4 dB",
+          "20,0 dB"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "Poměr amplitud je 7,8 mV / 2 V = 0,0039, což odpovídá útlumu 20·log₁₀(2 / 0,0078) ≈ 48,2 dB.",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -11631,11 +11631,11 @@ window.MT_TOPICS = [
         "question": "Která z uvedených aproximací zajišťuje téměř konstantní zpoždění v části pásma (šetří tvar impulzů) za cenu pozvolného přechodu?",
         "options": [
           "Čebyševova aproximace I. typu",
-          "Besselova aproximace",
           "Eliptická (Cauerova) aproximace",
-          "Butterworthova aproximace"
+          "Butterworthova aproximace",
+          "Besselova aproximace"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Besselova aproximace má pozvolný přechod, ale díky téměř konstantnímu zpoždění v části pásma nejlépe zachovává tvar impulzů.",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -11650,12 +11650,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Čím je vykoupen velmi úzký přechod (nejvyšší strmost při daném řádu) u eliptické (Cauerovy) aproximace?",
         "options": [
-          "Ztrátou stability v zádržném pásmu",
-          "Zvlněním pouze v zádržném pásmu při dokonale plochém propustném pásmu",
-          "Nutností použít dvojnásobný řád filtru oproti Butterworthovi",
-          "Zvlněním amplitudové charakteristiky v obou pásmech (propustném i zádržném)"
+          "Zvlněním přenosu v propustném i zádržném pásmu",
+          "Ztrátou stability v zádržném pásmu při vysokých ω",
+          "Zvlněním v zádržném pásmu při plochém propustném",
+          "Nutností zdvojnásobit řád filtru proti Butterworthu"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Eliptická (Cauerova) aproximace dosahuje velmi úzkého přechodu při stejném řádu za cenu zvlnění v propustném i zádržném pásmu.",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -11670,12 +11670,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co platí v tolerančním schématu reálného filtru pro mezní kmitočet ω_c při poklesu −3 dB?",
         "options": [
-          "Obecně není hranicí propustného pásma ω_p ani zádržného pásma ω_s",
-          "Musí být vždy přesně roven hranici propustného pásma ω_p",
-          "Leží vždy přesně na aritmetickém průměru ω_p a ω_s",
-          "Definuje hranici zádržného pásma ω_s při útlumu 40 dB"
+          "Rovná se hranici zádržného pásma ω_s při −40 dB",
+          "Obecně se nerovná ani hranici ω_p, ani hranici ω_s",
+          "Leží přesně v aritmetickém středu pásma ω_p a ω_s",
+          "Rovná se definitoricky hranici propustného pásma ω_p"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "Mezní kmitočet ω_c při −3 dB obecně není totožný s ω_p ani s ω_s ze zadání tolerančního schématu (např. tolerance v propustném pásmu bývá 1 dB).",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -11691,9 +11691,9 @@ window.MT_TOPICS = [
         "question": "Přenosová funkce filtru má při kmitočtu ω_0 hodnotu H(jω_0) = 0,3 − j0,4. Jaký je modul přenosu a jak se chová fáze výstupní sinusovky?",
         "options": [
           "A = 0,7 (−3,1 dB), výstupní sinusovka předbíhá vstupní o +53,1°",
-          "A = 0,1 (−20 dB), výstupní sinusovka je ve fázi se vstupní",
+          "A = 0,5 (−6,02 dB), výstupní sinusovka předbíhá vstupní o +53,1°",
           "A = 0,5 (−6,02 dB), výstupní sinusovka zaostává za vstupní (φ ≈ −53,1°)",
-          "A = 0,5 (−6,02 dB), výstupní sinusovka předbíhá vstupní o +53,1°"
+          "A = 0,1 (−20 dB), výstupní sinusovka je ve fázi se vstupní"
         ],
         "correct": 2,
         "explanation": "Modul je √(0,3² + (−0,4)²) = 0,5 (−6,02 dB) a argument atan2(−0,4; 0,3) ≈ −53,1°, takže výstup zaostává za vstupem.",
@@ -11711,11 +11711,11 @@ window.MT_TOPICS = [
         "question": "Jaký je asymptotický sklon modulové charakteristiky při vysokých kmitočtech u analogového LTI filtru s nejvyšší mocninou čitatele m a jmenovatele n?",
         "options": [
           "−6 · (n + m) dB/dekádu",
-          "−20 · (n − m) dB/dekádu",
           "−20 · (m − n) dB/oktávu",
+          "−20 · (n − m) dB/dekádu",
           "−10 · n dB/dekádu"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Pro racionální přenosovou funkci se stupněm čitatele m a řádem jmenovatele n je asymptotický sklon při vysokých kmitočtech −20·(n − m) dB/dekádu.",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -11731,9 +11731,9 @@ window.MT_TOPICS = [
         "question": "Jaká je správná modulová A(ω) a fázová φ(ω) charakteristika RC dolní propusti 1. řádu?",
         "options": [
           "A(ω) = 1 / √(1 + (ωRC)²) a φ(ω) = arctg(−ωRC)",
-          "A(ω) = 1 / (1 + (ωRC)²) a φ(ω) = arctg(+ωRC)",
+          "A(ω) = 1 / √(1 − (ωRC)²) a φ(ω) = −ωRC",
           "A(ω) = ωRC / √(1 + (ωRC)²) a φ(ω) = arctg(1/(ωRC))",
-          "A(ω) = 1 / √(1 − (ωRC)²) a φ(ω) = −ωRC"
+          "A(ω) = 1 / (1 + (ωRC)²) a φ(ω) = arctg(+ωRC)"
         ],
         "correct": 0,
         "explanation": "Z přenosu H(jω) = 1/(1 + jωRC) vychází modul A(ω) = 1/√(1 + (ωRC)²) a fáze φ(ω) = arctg(−ωRC).",
@@ -11750,12 +11750,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je fázový posun výstupního napětí oproti vstupnímu u RC dolní propusti 1. řádu přesně na mezním kmitočtu ω_c ≈ 1/(RC)?",
         "options": [
-          "0° (0 rad)",
-          "−90° (−π/2 rad)",
+          "−45° (−π/4 rad)",
           "+45° (+π/4 rad)",
-          "−45° (−π/4 rad)"
+          "−90° (−π/2 rad)",
+          "0° (0 rad)"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Dosazením ω_c ≈ 1/(RC) vyjde H(jω_c) = 1/(1 + j) = 1/2 − j/2, odkud φ(ω_c) = arctg(−1) = −π/4 rad (−45°).",
         "ref": {
           "file": "08. Analogové kmitočtové filtry.pdf",
@@ -12685,11 +12685,11 @@ window.MT_TOPICS = [
         "question": "Jaká je střední absolutní hodnota U_AVG,abs čistého sinusového signálu o amplitudě U_m?",
         "options": [
           "0,500 · U_m",
+          "(1 / √3) · U_m ≈ 0,577 · U_m",
           "(2 / π) · U_m ≈ 0,637 · U_m",
-          "(1 / √2) · U_m ≈ 0,707 · U_m",
-          "(1 / √3) · U_m ≈ 0,577 · U_m"
+          "(1 / √2) · U_m ≈ 0,707 · U_m"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Střední absolutní hodnota usměrněného sinu za periodu je U_AVG,abs = (2/π)·U_m ≈ 0,637·U_m.",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -12704,12 +12704,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Seřaďte symetrické signály se stejnou špičkovou hodnotou U_0-P od nejvyšší efektivní hodnoty U_RMS po nejnižší:",
         "options": [
-          "obdélník > sinus > trojúhelník",
           "sinus > obdélník > trojúhelník",
+          "obdélník > trojúhelník > sinus",
           "trojúhelník > sinus > obdélník",
-          "obdélník > trojúhelník > sinus"
+          "obdélník > sinus > trojúhelník"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Čím déle signál setrvává u své špičky, tím vyšší má U_RMS: symetrický obdélník má 1,000·U_0-P, sinus 0,707·U_0-P a trojúhelník 0,577·U_0-P.",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -12738,12 +12738,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Multimetr měří napětí u(t) = 6 V + 11,3 V·sin(ω·t) v režimu AC+DC. Jakou hodnotu zobrazí na displeji?",
         "options": [
-          "14,00 V",
-          "8,00 V",
+          "17,30 V",
           "10,00 V",
-          "17,30 V"
+          "8,00 V",
+          "14,00 V"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "DC složka je U_0 = 6 V, AC složka je U_RMS,AC = 11,3 / √2 = 8 V. V režimu AC+DC se sčítají kvadráty: √(6² + 8²) = √100 = 10,00 V.",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -12776,12 +12776,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Proč výrobci True RMS multimetrů zaručují přesnost pouze do určitého činitele výkyvu CF (např. CF ≤ 3)?",
         "options": [
-          "Signály s velkým CF mají vždy nulovou stejnosměrnou složku",
-          "Displej při velkém CF přepne automaticky na průměrovou metodu",
-          "Bočník ampérmetru se při velkém CF chová jako idealizovaný transformátor",
-          "Signál s velkým CF má vysokou špičku vůči malé U_RMS a může přebudit vstupní obvody"
+          "Vysoká špička při malé U_RMS může přebudit vstupy",
+          "Bočník ampérmetru omezí přenos harmonických složek",
+          "Signál s velkým CF má malou špičku vůči RMS napětí",
+          "Přístroj při větším CF přepne na průměrový usměrňovač"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Napětí s velkým CF vyžaduje velký rozsah, aby špička U_0-P nepřebudila vstup, a zároveň dostatečnou citlivost pro malou hodnotu U_RMS.",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -12824,8 +12824,8 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Analogový voltmetr třídy přesnosti TP 2,5 na rozsahu 500 V ukazuje 230 V. Jaká je jeho mez chyby Δ_max a standardní nejistota typu B (rovnoměrné rozdělení)?",
         "options": [
-          "Δ_max = ±5,75 V; u_B ≈ 3,3 V",
           "Δ_max = ±12,5 V; u_B ≈ 12,5 V",
+          "Δ_max = ±5,75 V; u_B ≈ 3,3 V",
           "Δ_max = ±12,5 V; u_B ≈ 7,2 V",
           "Δ_max = ±2,5 V; u_B ≈ 1,4 V"
         ],
@@ -12844,12 +12844,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kolika bitům A/D převodníku n zhruba odpovídá rozlišení displeje se 4 dekadickými číslicemi (D = 4, tedy 10 000 úrovní)?",
         "options": [
-          "4 bity",
-          "13,3 bitu",
+          "13,3 b",
+          "16 bitů",
           "10 bitů",
-          "16 bitů"
+          "4 bity"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "Ze vztahu pro stejný počet úrovní 2^n = 10^D vychází n ≈ 3,32 · D; pro D = 4 je to 3,32 · 4 ≈ 13,3 bitu.",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -12883,8 +12883,8 @@ window.MT_TOPICS = [
         "question": "Jakému procentnímu podílu odpovídá jednotka 1 ppm ve specifikacích přesnosti stolních multimetrů?",
         "options": [
           "0,1 %",
-          "0,01 %",
           "0,001 %",
+          "0,01 %",
           "0,0001 %"
         ],
         "correct": 3,
@@ -12902,12 +12902,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Ohmmetr 4½ digitu na rozsahu 20 kΩ má přesnost ±(0,05 % reading + 2 counts). Jaká je mez chyby Δ_max při naměření R = 1,750 kΩ?",
         "options": [
-          "±2,875 Ω",
-          "±0,875 Ω",
           "±1,075 Ω",
-          "±20,875 Ω"
+          "±0,875 Ω",
+          "±20,875 Ω",
+          "±2,875 Ω"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Na rozsahu 20 kΩ (20 000 counts) je 1 count = 1 Ω. Složka z čtené hodnoty je 0,05 % · 1750 Ω = 0,875 Ω, plus 2 counts = 2 Ω, celkem 2,875 Ω.",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -12936,12 +12936,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Zdroj U_0 = 10 V s vnitřním odporem R_S = 2 kΩ měříme voltmetrem se vstupním odporem R_V = 100 kΩ. Kolik voltmetr přibližně ukáže?",
         "options": [
-          "10,20 V (chyba +2,0 %)",
           "9,80 V (chyba −1,96 %)",
-          "9,98 V (chyba −0,20 %)",
-          "8,33 V (chyba −16,7 %)"
+          "10,20 V (chyba +2,0 %)",
+          "8,33 V (chyba −16,7 %)",
+          "9,98 V (chyba −0,20 %)"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "Obvodem teče proud I = 10 V / 102 kΩ ≈ 98 μA, úbytek na R_S je 0,196 V, takže voltmetr změří U_V = 10 − 0,196 ≈ 9,80 V (δ = −1,96 %).",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -12976,11 +12976,11 @@ window.MT_TOPICS = [
         "question": "V obvodu se zdrojem 10 V a rezistorem R = 2 kΩ (ideálně I_0 = 5 mA) měříme proud ampérmetrem s odporem R_A = 100 Ω. Jaký proud naměříme?",
         "options": [
           "5,25 mA",
-          "4,95 mA",
           "4,76 mA",
+          "4,95 mA",
           "4,50 mA"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "S ampérmetrem v sérii je celkový odpor 2,1 kΩ a proud I_A = 10 V / 2,1 kΩ ≈ 4,76 mA (chyba zatížení δ = −4,76 %).",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -12995,10 +12995,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Na jakém principu pracují proudové kleště schopné měřit jak střídavý (AC), tak stejnosměrný (DC) proud?",
         "options": [
-          "Využívají jen odporový bočník vložený do série",
-          "Měří úbytek napětí na izolaci vodiče kapacitní sondou",
-          "Pracují pouze na principu proudového transformátoru se železným jádrem",
-          "Využívají Hallovu sondu snímající magnetické pole v čelistech"
+          "Kapacitní sonda snímající napětí na izolaci",
+          "Odporový bočník zapojený do série v čelistech",
+          "Proudový transformátor s uzavřeným jádrem",
+          "Hallova sonda snímající pole v mezeře čelistí"
         ],
         "correct": 3,
         "explanation": "Pro samotné AC proudy stačí princip proudového transformátoru (I/N); pro měření AC i DC proudů je nutná Hallova sonda.",
@@ -13029,12 +13029,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "U V–A metody měření velmi velkých odporů měří voltmetr napětí na měřeném odporu R_x i na ampérmetru. Jaký je správný vztah s korekcí?",
         "options": [
-          "R_x = U / I − R_A",
-          "R_x = U / (I − I_V)",
           "R_x = U / I + R_A",
-          "R_x = (U − I_V) / I"
+          "R_x = (U − I_V) / I",
+          "R_x = U / I − R_A",
+          "R_x = U / (I − I_V)"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Pokud voltmetr snímá i malý úbytek napětí na ampérmetru, odečteme vnitřní odpor ampérmetru: R_x = U/I − R_A. Vztah U/(I − I_V) se používá pro malé odpory.",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -13049,12 +13049,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Dvouvodičovým (2W) ohmmetrem měříme odpor R_x = 50 mΩ, přičemž každý z obou přívodů má odpor R_ved = 100 mΩ. Jakou hodnotu přístroj ukáže?",
         "options": [
-          "50 mΩ (bez chyby)",
-          "150 mΩ (chyba +200 %)",
           "250 mΩ (chyba +400 %)",
-          "100 mΩ (chyba +100 %)"
+          "50 mΩ (bez chyby)",
+          "100 mΩ (chyba +100 %)",
+          "150 mΩ (chyba +200 %)"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "U 2W zapojení se přičítá odpor obou přívodů: R_měř = R_x + 2·R_ved = 50 + 2·100 = 250 mΩ, což představuje chybu +400 %.",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -13087,10 +13087,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou funkci má stínicí svorka G (guard) na megaohmmetru při měření izolačního odporu kabelu?",
         "options": [
-          "Slouží k automatickému vybití kabelu během měření",
-          "Zachytí povrchové svodové proudy a odvede je mimo měřicí obvod",
-          "Zvyšuje zkušební stejnosměrné napětí nad 2,5 kV",
-          "Kompenzuje indukčnost kovového pláště kabelu"
+          "Automaticky vybíjí kapacitu kabelu po měření",
+          "Odvádí povrchové svody mimo měřicí obvod",
+          "Zvyšuje zkušební stejnosměrné napětí nad 2 kV",
+          "Kompenzuje indukčnost kovového stínění kabelu"
         ],
         "correct": 1,
         "explanation": "Prstenec připojený ke svorce G odvede povrchové proudy mimo měřidlo, takže se měří pouze skutečný svodový proud procházející objemem izolace.",
@@ -13107,10 +13107,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kterou metodu zvolíme pro měření platinového odporového teploměru Pt100 (100 Ω při 0 °C, změna +0,385 Ω/°C) a proč?",
         "options": [
-          "Čtyřvodičovou (4W) metodu, protože odpor přívodů 2 × 0,2 Ω by v 2W způsobil chybu ~1 °C",
-          "Dvouvodičový (2W) ohmmetr, protože odpor přívodů je proti citlivosti Pt100 zanedbatelný",
-          "Megaohmmetr se svorkou G, aby se neohříval senzor",
-          "Špičkovou VF sondu s diodou a kondenzátorem"
+          "Čtyřvodičovou 4W metodu kvůli odporu přívodů",
+          "Megaohmmetr se svorkou G proti ohřevu čidla",
+          "Špičkovou VF sondu s diodou pro malý proud",
+          "Dvouvodičovou 2W metodu díky vysoké citlivosti"
         ],
         "correct": 0,
         "explanation": "U Pt100 je změna jen 0,385 Ω/°C, takže odpor dvou přívodů (např. 2×0,2 Ω = 0,4 Ω) by způsobil chybu zhruba 1 °C. Proto používáme 4W měření.",
@@ -13141,12 +13141,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Levným průměrovým multimetrem (kalibrovaným na sinus) měříme symetrický obdélníkový signál ±10 V (U_RMS = 10 V). Co zobrazí displej?",
         "options": [
-          "10,0 V (chyba 0 %)",
           "9,62 V (chyba −3,8 %)",
+          "11,1 V (chyba +11,1 %)",
           "7,07 V (chyba −29,3 %)",
-          "11,1 V (chyba +11,1 %)"
+          "10,0 V (chyba 0 %)"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "U obdélníku ±10 V je U_AVG,abs = 10 V a k_t = 1,000. Průměrový multimetr údaj vynásobí konstantou 1,111 a ukáže 11,1 V (chyba δ = 1,111/1 − 1 = +11,1 %).",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -13179,12 +13179,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Na stolním multimetru Agilent 34410A (True RMS, limit CF ≤ 10, špička do 300 % rozsahu) měříme na rozsahu 10 V pulzní signál 0 až 20 V se střídou 10 % (U_RMS = 6,32 V, CF = 3,16). Vyhoví rozsah 10 V?",
         "options": [
-          "Nevyhoví, protože špička 20 V je větší než rozsah 10 V",
-          "Vyhoví, protože špička 20 V nepřesáhne 30 V (300 % rozsahu) a CF = 3,16 < 10",
-          "Nevyhoví, protože pulzy obsahují DC složku, kterou True RMS neumí zpracovat",
-          "Vyhoví jen tehdy, přepneme-li multimetr na průměrovou odezvu"
+          "Vyhoví po přepnutí multimetru na průměrovou odezvu",
+          "Nevyhoví, protože špička 20 V převyšuje rozsah 10 V",
+          "Vyhoví, špička 20 V ≤ 30 V a CF = 3,16 < 10",
+          "Nevyhoví, protože pulzy obsahují stejnosměrnou složku"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Agilent 34410A povoluje na AC rozsahu špičku až 300 % rozsahu (zde 30 V pro rozsah 10 V) a bez přídavné chyby měří až do CF < 10.",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -13199,12 +13199,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Proč ruční True RMS multimetr HP 973A (AC pásmo 40 Hz – 20 kHz) není vhodný pro přesné měření obdélníkového signálu ±5 V o frekvenci 10 kHz?",
         "options": [
-          "Nemá True RMS převodník pro obdélníkový signál",
-          "Jeho nejmenší AC rozsah je až 200 V",
-          "Vyšší harmonické složky obdélníku 10 kHz leží nad jeho horní mezí pásma 20 kHz",
-          "Jeho displej má jen 2 000 counts"
+          "Chybí mu True RMS převodník pro nesinusové průběhy",
+          "Harmonické složky 10 kHz přesahují jeho pásmo 20 kHz",
+          "Jeho nejnižší střídavý rozsah začíná až na 200 V",
+          "Má rozlišení displeje omezené na 2 000 counts"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "Obdélník se základní frekvencí 10 kHz má první vyšší harmonickou (3. harmonickou) už na 30 kHz, tedy mimo pásmo 20 kHz přístroje HP 973A (chyba kolem −10 %).",
         "ref": {
           "file": "09. Multimetry - principy, metody a přesnost měření.pdf",
@@ -14008,12 +14008,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co označuje pojem „referenční rovina“ v základním měřicím řetězci?",
         "options": [
-          "Napájení generátoru vůči ochrannému vodiči sítě",
-          "Místo na vstupu a výstupu DUT, ke kterému vztahujeme měření po zohlednění vlivu kabelů a konektorů",
-          "Střední úroveň stejnosměrného offsetu na výstupu generátoru",
-          "Horní čára mřížky na displeji spektrálního analyzátoru (Ref Level)"
+          "Vstup a výstup DUT po odečtení vlivu kabelů a konektorů",
+          "Střední úroveň stejnosměrného offsetu na výstupu zdroje",
+          "Horní vodorovnou čáru mřížky na spektrálním analyzátoru",
+          "Propojení napájení generátoru vůči zemnicímu kolíku sítě"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "Propojení (kabely, konektory, sondy) má vlastní útlum, zpoždění a impedanci; kalibrace vztáhne měření přesně ke vstupní a výstupní referenční rovině DUT.",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -14028,12 +14028,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Sinusový signál z funkčního generátoru má nastavený offset U₀ = +1 V a amplitudu U_m = 2 V. Jakých špičkových hodnot U_max a U_min dosahuje?",
         "options": [
-          "+3 V a −1 V",
-          "+2 V a −2 V",
+          "+1 V a −3 V",
           "+3 V a +1 V",
-          "+1 V a −3 V"
+          "+3 V a −1 V",
+          "+2 V a −2 V"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Špičky leží symetricky kolem offsetu: U_max = U₀ + U_m = +1 + 2 = +3 V a U_min = U₀ − U_m = +1 − 2 = −1 V.",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -14050,10 +14050,10 @@ window.MT_TOPICS = [
         "options": [
           "0,5 Vpp",
           "1 Vpp",
-          "≈ 2 Vpp",
-          "4 Vpp"
+          "4 Vpp",
+          "≈ 2 Vpp"
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Generátor v režimu 50 Ω zobrazuje napětí na 50 Ω zátěži (polovinu vnitřního zdroje U₀). Na 1 MΩ vstupu dělič téměř nedělí, takže naměříme dvojnásobek (≈ 2 Vpp).",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -14068,10 +14068,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Pulzní signál má dobu náběhu hrany t_r = 3,5 ns (odpovídá šířce pásma ≈ 100 MHz). Jakou šířku pásma by měl mít osciloskop (včetně sondy a kabelů) pro jeho přesné měření?",
         "options": [
-          "20 až 50 MHz",
-          "Přesně 100 MHz",
+          "100 až 110 MHz",
           "120 až 150 MHz",
-          "300 až 500 MHz (3–5× větší)"
+          "20 až 50 MHz",
+          "300 až 500 MHz"
         ],
         "correct": 3,
         "explanation": "Aby měřicí řetězec hranu nezkreslil, doporučuje se šířka pásma osciloskopu, sondy a kabelů 3–5× větší než BW signálu (300–500 MHz).",
@@ -14088,10 +14088,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "K čemu slouží výstup Sync na funkčním nebo pulzním generátoru?",
         "options": [
-          "Vydává impulz v okamžiku spuštění pulzu, burstu či sweepu pro stabilní synchronizaci (trigger) osciloskopu",
-          "Slouží k napájení měřeného obvodu stejnosměrným offsetem",
-          "Připojuje referenční 50 Ω zakončení ke vzdálenému konci koaxiálního kabelu",
-          "Převádí výstupní výkon z wattů na jednotky dBm"
+          "Generuje impulz pro stabilní spouštění osciloskopu",
+          "Zajišťuje referenční 50 Ω zakončení koaxiálního kabelu",
+          "Přepočítává úroveň výstupního výkonu z wattů na dBm",
+          "Napájí měřený obvod pomocným stejnosměrným napětím"
         ],
         "correct": 0,
         "explanation": "Výstup Sync (případně Marker u sweepu) generuje synchronizační impulz, na který spouštíme osciloskop pro stabilní zobrazení i u složitých průběhů.",
@@ -14109,11 +14109,11 @@ window.MT_TOPICS = [
         "question": "Jaké kmitočtové rozlišení Δf má syntezátor DDS s hodinovým taktem f_clk = 125 MHz a 32bitovým akumulátorem fáze?",
         "options": [
           "≈ 125 Hz",
-          "≈ 2,9 Hz",
           "≈ 0,029 Hz",
+          "≈ 2,9 Hz",
           "≈ 0,00029 Hz"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "Krok ladění DDS je Δf = f_clk / 2^n = 125·10⁶ / 2³² ≈ 0,029 Hz.",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -14128,9 +14128,9 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký výstupní kmitočet generuje PLL syntezátor ve stavu zavěšení při f_ref = 10 MHz, děliči reference R = 10 a děliči zpětné vazby N = 2400?",
         "options": [
-          "240 MHz (krok 10 MHz)",
-          "2,4 GHz (krok 1 MHz)",
           "24 GHz (krok 100 kHz)",
+          "2,4 GHz (krok 1 MHz)",
+          "240 MHz (krok 10 MHz)",
           "4,17 MHz (krok 1 MHz)"
         ],
         "correct": 1,
@@ -14148,12 +14148,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "RF generátor dodává výkon +5 dBm, signál projde kabelem s útlumem 3 dB a zesilovačem se ziskem +20 dB. Jaký je výsledný výkon na výstupu?",
         "options": [
-          "+12 dBm (≈ 15,8 mW)",
           "+28 dBm (≈ 631 mW)",
           "+17 dBm (≈ 50 mW)",
-          "+22 dBm (≈ 158 mW)"
+          "+22 dBm (≈ 158 mW)",
+          "+12 dBm (≈ 15,8 mW)"
         ],
-        "correct": 3,
+        "correct": 2,
         "explanation": "Decibely mění násobení na sčítání: +5 − 3 + 20 = +22 dBm, což odpovídá výkonu 10^(22/10) mW ≈ 158 mW.",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -14188,12 +14188,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Které harmonické složky jsou obsaženy ve spektru ideálního obdélníkového průběhu se střídou 50 % a jak rychle klesají?",
         "options": [
-          "Všechny harmonické (sudé i liché) s poklesem ∝ 1/n²",
           "Pouze liché harmonické s poklesem ∝ 1/n",
+          "Pouze sudé harmonické s poklesem ∝ 1/n",
           "Pouze liché harmonické s poklesem ∝ 1/n²",
-          "Pouze sudé harmonické s poklesem ∝ 1/n"
+          "Všechny harmonické (sudé i liché) s poklesem ∝ 1/n²"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "Obdélník se střídou 50 % má jen liché harmonické (3f₀, 5f₀…) klesající jako 1/n (3f₀ je −9,5 dB, 5f₀ je −14 dB). Pokles 1/n² mají liché harmonické trojúhelníku.",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -14208,10 +14208,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "V superheterodynním spektrálním analyzátoru je lokální oscilátor přeladěn na f_LO = 1 500 MHz a pevná mezifrekvence činí f_IF = 500 MHz. Jaký vstupní kmitočet f_in = f_LO − f_IF analyzátor právě měří?",
         "options": [
-          "500 MHz",
+          "750 MHz",
           "2 000 MHz",
           "1 000 MHz",
-          "750 MHz"
+          "500 MHz"
         ],
         "correct": 2,
         "explanation": "Podle principu směšování v analyzátoru platí f_in = f_LO − f_IF = 1 500 − 500 = 1 000 MHz (případný zrcadlový kmitočet 2 000 MHz potlačí vstupní předselektor).",
@@ -14229,11 +14229,11 @@ window.MT_TOPICS = [
         "question": "Při stejném kmitočtovém rozsahu (Span = 1 MHz) snížíte šířku rozlišovacího filtru RBW 10× (např. z 10 kHz na 1 kHz). Jak se změní šumové dno a doba sweepu?",
         "options": [
           "Šumové dno klesne o 20 dB a doba sweepu vzroste 10×",
-          "Šumové dno klesne o 3 dB a doba sweepu vzroste 10×",
+          "Šumové dno klesne o 10 dB a doba sweepu vzroste 100×",
           "Šumové dno se nezmění a doba sweepu vzroste 100×",
-          "Šumové dno klesne o 10 dB a doba sweepu vzroste 100×"
+          "Šumové dno klesne o 3 dB a doba sweepu vzroste 10×"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Platí ΔN_dB = 10·log₁₀(10) = 10 dB a doba sweepu T_s ∝ 1/RBW², tedy 10² = 100× delší (z ≈ 20 ms na ≈ 2 s).",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -14248,12 +14248,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co vyjadřuje údaj −40 dBc u druhé harmonické na displeji spektrálního analyzátoru?",
         "options": [
-          "Absolutní výkon harmonické je −40 dBm (100 pW)",
-          "Harmonická je o 40 dB slabší než základní složka (nosná, carrier)",
-          "Vstupní atenuátor analyzátoru je nastaven na útlum 40 dB",
-          "Celkové harmonické zkreslení zesilovače je rovno 40 %"
+          "Absolutní výkon harmonické činí přesně −40 dBm",
+          "Vstupní atenuátor přístroje vkládá útlum 40 dB",
+          "Celkové harmonické zkreslení zesilovače činí 40 %",
+          "Harmonická je o 40 dB pod úrovní základní složky"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Jednotka dBc udává úroveň v decibelech vztaženou k nosné / základní složce (carrier). Hodnota −40 dBc odpovídá poměru napětí 10^(−40/20) = 0,01 = 1 %.",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -14268,12 +14268,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kterou vlnu měří interní přijímač R uvnitř vektorového obvodového analyzátoru (VNA)?",
         "options": [
-          "Vlnu dopadající na DUT ze zdroje (referenci)",
-          "Vlnu odraženou zpět z brány 1",
+          "Vlastní tepelný šum přijímacího směšovače",
           "Vlnu prošlou přes DUT na bránu 2",
-          "Tepelný šum vnějšího prostředí"
+          "Vlnu odraženou zpět od brány 1 DUT",
+          "Dopadající referenční vlnu ze zdroje"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Přijímač R měří dopadající vlnu ze zdroje jako referenci, A měří vlnu odraženou od DUT a B vlnu prošlou na bránu 2 (S₁₁ = A/R, S₂₁ = B/R).",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -14289,11 +14289,11 @@ window.MT_TOPICS = [
         "question": "Který S-parametr dvojbranu popisuje přenos vpřed (zisk nebo útlum a fázi z brány 1 na bránu 2)?",
         "options": [
           "S₁₁ = b₁ / a₁",
-          "S₁₂ = b₁ / a₂",
           "S₂₁ = b₂ / a₁",
-          "S₂₂ = b₂ / a₂"
+          "S₂₂ = b₂ / a₂",
+          "S₁₂ = b₁ / a₂"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "U S_ij udává první index (i = 2) bránu měření a druhý index (j = 1) bránu buzení; S₂₁ = b₂/a₁ je tedy přenos vpřed při 50 Ω zakončené bráně 2.",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -14308,12 +14308,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Které čtyři kalibrační etalony představuje zkratka SOLT při kalibraci VNA?",
         "options": [
-          "Sweep, Offset, Limit, Trigger",
-          "Short, Open, Load, Through",
           "Span, Output, Level, Time",
-          "Source, Oscillator, Line, Termination"
+          "Source, Oscillator, Line, Termination",
+          "Short, Open, Load, Through",
+          "Sweep, Offset, Limit, Trigger"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "SOLT znamená Short (zkrat, Γ = −1), Open (rozpojení, Γ = +1), Load (50 Ω zátěž, Γ = 0) a Through (přímé propojení bran, S₂₁ = 1).",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -14328,9 +14328,9 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Reflektometr TDR naměřil u kabelu s činitelem zkrácení VF = 0,66 odraz za Δt = 50 ns. V jaké vzdálenosti od začátku vedení se nachází porucha?",
         "options": [
-          "≈ 19,8 m",
-          "≈ 9,90 m",
           "≈ 15,0 m",
+          "≈ 9,90 m",
+          "≈ 19,8 m",
           "≈ 4,95 m"
         ],
         "correct": 3,
@@ -14348,12 +14348,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Na jaký signál a hranu je nejvhodnější nastavit trigger logického analyzátoru pro spolehlivé zachycení začátku přenosu na sběrnici SPI?",
         "options": [
-          "Přechod signálu CS (výběr obvodu) z 1 do 0",
-          "Libovolná vzestupná hrana datové linky MISO",
-          "Přechod signálu CS z 0 do 1 na konci rámce",
-          "Trvale vysoká úroveň hodin SCLK"
+          "Vysokou úroveň hodinového signálu SCLK",
+          "Vzestupnou hranu signálu CS z 0 na 1",
+          "Sestupnou hranu signálu CS z 1 na 0",
+          "Libovolnou vzestupnou hranu linky MISO"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Signál CS je aktivní v nule (nula značí probíhající přenos), proto trigger na sestupnou hranu CS (1 → 0) zachytí přesně začátek komunikace.",
         "ref": {
           "file": "10. Generování a analýza elektrických signálů.pdf",
@@ -15344,9 +15344,9 @@ window.MT_TOPICS = [
         "question": "Jaký je obvyklý počet dílků rastru osciloskopu (vodorovně × svisle)?",
         "options": [
           "10 × 8 dílků",
+          "10 × 10 dílků",
           "8 × 10 dílků",
-          "12 × 8 dílků",
-          "10 × 10 dílků"
+          "12 × 8 dílků"
         ],
         "correct": 0,
         "explanation": "Rastr osciloskopu má obvykle 10 vodorovných dílků (osa X, čas v s/div) a 8 svislých dílků (osa Y, napětí ve V/div).",
@@ -15364,11 +15364,11 @@ window.MT_TOPICS = [
         "question": "Který typ osciloskopu kombinuje analogové kanály s 8 až 16 logickými kanály a umožňuje dekódování sběrnic (I²C, SPI, UART, CAN)?",
         "options": [
           "ART (analogový osciloskop)",
-          "MSO (Mixed Signal Oscilloscope)",
+          "DPO bez digitálních vstupů",
           "Vzorkovací (sampling) osciloskop",
-          "DPO bez digitálních vstupů"
+          "MSO (Mixed Signal Oscilloscope)"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "MSO (osciloskop se smíšenými signály) rozšiřuje DSO o 8 až 16 logických kanálů a dekódování digitálních sběrnic.",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -15403,12 +15403,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je hlavní účel zpožďovacího vedení v kanálu Y analogového osciloskopu?",
         "options": [
-          "Umožnit zobrazení i samotné hrany signálu, která spuštění vyvolala",
-          "Potlačit zpětný běh paprsku pily",
-          "Zvýšit urychlovací napětí obrazovky",
-          "Oddělit stejnosměrnou složku signálu (vazba AC)"
+          "Oddělit stejnosměrnou složku signálu vazbou AC",
+          "Zobrazit i hranu signálu, která spouštění vyvolala",
+          "Zvýšit urychlovací napětí obrazovky osciloskopu",
+          "Potlačit zpětný běh paprsku na konci rozmítání"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "Zpožďovací vedení zpozdí signál před koncovým zesilovačem Y, aby se spouštěcí obvod a pila stihly rozběhnout a zobrazila se i spouštěcí hrana.",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -15423,9 +15423,9 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "V režimu X-Y přivedeme dva sinusové signály stejné frekvence a získáme elipsu s maximální výchylkou y_m = 4 dílky a průsečíkem s osou Y v bodě y_0 = 2 dílky. Jaký je fázový posun φ?",
         "options": [
-          "0°",
-          "45°",
           "60°",
+          "45°",
+          "0°",
           "30°"
         ],
         "correct": 3,
@@ -15443,12 +15443,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Vzorkujeme-li sinusový signál o frekvenci f = 9 MHz vzorkovací frekvencí f_s = 10 MSa/s, jakou zdánlivou frekvenci (alias) zobrazí digitální osciloskop?",
         "options": [
-          "1 MHz",
           "9 MHz",
+          "1 MHz",
           "4,5 MHz",
           "19 MHz"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "Nyquistova podmínka je porušena (10 MSa/s není > 18 MHz); f_alias = |f − k · f_s| = |9 − 1 · 10| MHz = 1 MHz.",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -15463,12 +15463,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou minimální vzorkovací rychlost f_s doporučuje přednáška v praxi při použití rekonstrukční interpolace sin(x)/x?",
         "options": [
-          "f_s ≥ 1,2 · B",
-          "Stačí f_s = B",
           "f_s ≥ 20 · B",
-          "f_s ≥ 2,5 · B"
+          "f_s ≥ 2,5 · B",
+          "f_s ≥ 1,2 · B",
+          "Stačí f_s = B"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Prakticky se pro interpolaci sin(x)/x vyžaduje f_s ≥ 2,5 · B (zatímco pro lineární interpolaci zhruba 10 · B).",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -15483,12 +15483,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je hlavní rozdíl mezi sekvenčním (SETS) a náhodným (RETS) ekvivalentním vzorkováním?",
         "options": [
-          "SETS funguje i pro jednorázové děje, RETS jen pro periodické",
-          "RETS dokáže bez zpožďovací linky zobrazit pretrigger a měří čas náhodných vzorků vůči spouštění",
-          "SETS má vždy nižší ekvivalentní vzorkovací frekvenci než reálný čas",
-          "RETS nepotřebuje spouštění (trigger)"
+          "RETS nevyžaduje žádný spouštěcí signál ani úroveň",
+          "SETS měří jednorázové děje, RETS periodické signály",
+          "SETS má nižší ekvivalentní vzorkování než reálný čas",
+          "RETS měří čas náhodných vzorků a umí pretrigger"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "RETS vzorkuje v náhodných okamžicích a měří jejich čas vůči spouštění, takže na rozdíl od SETS vidí i děj před spuštěním (pretrigger) bez zpožďovací linky.",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -15503,12 +15503,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Osciloskop má pevnou délku záznamu N_záz = 10 kpts (10 000 vzorků) a 10 vodorovných dílků. Jaká bude vzorkovací rychlost f_s při nastavení časové základny na 1 ms/div?",
         "options": [
-          "1 GSa/s",
-          "10 MSa/s",
           "1 MSa/s",
-          "100 kSa/s"
+          "10 MSa/s",
+          "100 kSa/s",
+          "1 GSa/s"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "Celková doba záznamu je T_záz = 10 dílků × 1 ms/div = 10 ms. Vzorkovací rychlost je pak f_s = N_záz / T_záz = 10 000 / 0,01 s = 1 MSa/s.",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -15523,9 +15523,9 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kolik kvantizačních úrovní rozliší 12bitový A/D převodník oproti 8bitovému?",
         "options": [
-          "1 024 úrovní (4× jemnější)",
-          "4 096 úrovní (16× jemnější než 256 úrovní u 8 bitů)",
           "2 048 úrovní (8× jemnější)",
+          "4 096 úrovní (16× jemnější)",
+          "1 024 úrovní (4× jemnější)",
           "65 536 úrovní (256× jemnější)"
         ],
         "correct": 1,
@@ -15543,12 +15543,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který režim akvizice slouží k zachycení úzkých napěťových špiček (glitchů) i při pomalé časové základně s/div?",
         "options": [
-          "Sample",
-          "Average",
           "High-Res",
-          "Peak detect"
+          "Peak detect",
+          "Average",
+          "Sample"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Režim Peak detect ukládá minimální a maximální hodnotu z každého vzorkovacího intervalu, takže zachytí úzké špičky i při pomalé časové základně.",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -15564,11 +15564,11 @@ window.MT_TOPICS = [
         "question": "Jaké frekvenční rozlišení Δf získáme u spektrální analýzy FFT při celkové době záznamu T_záz = 10 ms?",
         "options": [
           "10 Hz",
-          "100 Hz",
           "1 kHz",
+          "100 Hz",
           "Závisí pouze na počtu kanálů"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Frekvenční rozlišení spektra je Δf = 1 / T_záz = 1 / 0,01 s = 100 Hz.",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -15583,12 +15583,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou chybu amplitudy vykazuje osciloskop (model 1. řádu) při měření sinusového signálu o frekvenci rovné přesně jeho šířce pásma (f = B)?",
         "options": [
+          "−5,1 % (−0,5 dB)",
+          "−50,0 % (−6 dB)",
           "−29,3 % (−3 dB)",
-          "−50 % (−6 dB)",
-          "−10,6 % (−1 dB)",
-          "−5,1 %"
+          "−10,6 % (−1 dB)"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Šířka pásma B je definována poklesem o 3 dB (na 1/√2 ≈ 0,707násobek), což odpovídá amplitudové chybě −29,3 %.",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -15603,12 +15603,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je přibližná vlastní doba náběhu t_r osciloskopu s Gaussovou odezvou a šířkou pásma B = 100 MHz?",
         "options": [
+          "3,5 ns",
           "0,35 ns",
           "10 ns",
-          "3,5 ns",
           "5 ns"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "Pro Gaussovu odezvu platí t_r ≈ 0,35 / B = 0,35 / 100 MHz = 3,5 ns.",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -15623,12 +15623,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jak se na obrazovce projeví podkompenzovaná pasivní sonda 10:1 připojená na kalibrační obdélníkový signál ≈ 1 kHz?",
         "options": [
-          "Hrany budou mít výrazný překmit nahoru",
-          "Hrany budou zaoblené (střecha klesá směrem k hraně)",
-          "Střecha bude dokonale rovná, jen s 10× menší amplitudou",
-          "Obraz zmizí vlivem AC vazby"
+          "Střecha je rovná s 10× menším signálem",
+          "Hrany mají výrazný překmit směrem nahoru",
+          "Obraz zmizí vlivem zařazené AC vazby",
+          "Hrany jsou znatelně zaoblené dolů"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Podkompenzace zaobluje náběžné i sestupné hrany obdélníkového signálu, zatímco překompenzace způsobuje překmit.",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -15643,12 +15643,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Běžný zemnicí vodič sondy s krokosvorkou dlouhý 15 cm (L ≈ 150 nH) tvoří s kapacitou hrotu C = 10 pF sériový rezonanční obvod. Kolem jaké frekvence f_r se objeví falešné zákmity?",
         "options": [
+          "≈ 130 MHz",
           "≈ 13 MHz",
-          "≈ 1,3 GHz",
           "≈ 50 Hz",
-          "≈ 130 MHz"
+          "≈ 1,3 GHz"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Rezonanční frekvence je f_r = 1 / (2π · √(L · C)) = 1 / (2π · √(150·10⁻⁹ · 10·10⁻¹²)) ≈ 130 MHz.",
         "ref": {
           "file": "11. Osciloskopy.pdf",
@@ -15664,8 +15664,8 @@ window.MT_TOPICS = [
         "question": "Který typ proudové sondy vyžaduje před měřením vynulování a odmagnetování (degauss) a měří stejnosměrný i střídavý proud?",
         "options": [
           "Hallova sonda",
-          "Proudový transformátor",
           "Rogowského cívka",
+          "Proudový transformátor",
           "Odporová vf sonda 50 Ω"
         ],
         "correct": 0,
@@ -16672,12 +16672,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je přibližná doba zpoždění (doba šíření) optického signálu na 1 km délky standardního křemenného vlákna?",
         "options": [
-          "asi 5 µs",
           "asi 3,3 µs",
-          "asi 50 ns",
-          "asi 30 ms"
+          "asi 5 µs",
+          "asi 30 ms",
+          "asi 50 ns"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "Index lomu jádra křemenného vlákna je 1,45–1,47, což odpovídá rychlosti světla ≈ 205 000 km/s. Jeden kilometr tak světlo urazí přibližně za 5 µs.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16692,12 +16692,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kdy nastává úplný (totální) odraz světla na rozhraní dvou prostředí s indexy lomu n_1 a n_2?",
         "options": [
-          "Při přechodu z řidšího prostředí do hustšího (n_1 < n_2) pod úhlem menším než θ_c.",
-          "Při přechodu z hustšího prostředí do řidšího (n_1 > n_2) pod úhlem větším než mezní úhel θ_c (sin θ_c = n_2/n_1).",
-          "Při jakémkoli úhlu dopadu, pokud je rozdíl indexů lomu menší než 0,3 %.",
-          "Pouze tehdy, když světlo dopadá přesně kolmo k rozhraní (θ_1 = 0°)."
+          "Jakýkoli úhel dopadu při rozdílu indexů pod 0,3 %.",
+          "Kolmý dopad světla přesně k rovině rozhraní (θ_1 = 0°).",
+          "Přechod z n_1 > n_2 pod úhlem větším než mezní θ_c.",
+          "Přechod z n_1 < n_2 pod úhlem menším než mezní θ_c."
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Úplný odraz vzniká pouze při přechodu z opticky hustšího jádra (n_1) do opticky řidšího pláště (n_2), pokud úhel dopadu od kolmice převýší mezní úhel θ_c daný vztahem sin(θ_c) = n_2 / n_1.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16712,12 +16712,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaké jsou standardní vnější průměry skleněného pláště (cladding) a primární akrylátové ochrany u komunikačních optických vláken?",
         "options": [
+          "250 µm plášť a 900 µm primární ochrana",
           "50 µm plášť a 125 µm primární ochrana",
           "62,5 µm plášť a 250 µm primární ochrana",
-          "125 µm plášť a 250 µm primární ochrana",
-          "250 µm plášť a 900 µm primární ochrana"
+          "125 µm plášť a 250 µm primární ochrana"
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Standardní posloupnost průměrů u jednovidového vlákna je 9 µm (jádro) : 125 µm (skleněný plášť) : 250 µm (primární akrylátový lak) : 900 µm (sekundární ochrana).",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16732,12 +16732,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co vyjadřuje numerická apertura (NA) optického vlákna a jaký má vliv na parametry přenosu?",
         "options": [
-          "Udává maximální poloměr ohybu vlákna před jeho mechanickým zlomením.",
-          "Vyjadřuje poměr ztráty výkonu k délce trasy; vyšší NA vždy snižuje útlum.",
-          "Udává počet vlnových délek v systému DWDM; vyšší NA znamená menší rozestup kanálů.",
-          "Vymezuje poloviční úhel akceptančního kužele θ_a; větší NA usnadňuje navázání světla (levnější zdroj), ale zvyšuje počet módů a snižuje rychlost."
+          "Akceptanční kužel θ_a; vyšší NA pojme víc módů a sníží rychlost.",
+          "Měrnou ztrátu výkonu na kilometr v závislosti na délce vlny.",
+          "Počet kanálů v DWDM multiplexu a jejich minimální rozestup.",
+          "Max. poloměr ohybu vlákna před jeho mechanickým porušením."
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Platí NA = sin(θ_a) = √(n_1² − n_2²). Větší NA pojme širší kužel světla (hodí se pro levné LED), ale zároveň umožní šíření více módů, což zvyšuje módovou disperzi.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16752,12 +16752,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou přelomovou myšlenku ukázali Charles Kao a George Hockham v roce 1966 a jakou praktickou hranici útlumu stanovili?",
         "options": [
-          "Že vysoký útlum skla způsobují nečistoty (nikoli sklo samotné) a hranicí pro praktické telekomunikační použití je 20 dB/km.",
-          "Že pro přenos světla stačí pouze plastové jádro bez jakéhokoli pláště s útlumem 1000 dB/km.",
-          "Že jednovidové vlákno musí pracovat výhradně v pásmu 850 nm s útlumem pod 0,01 dB/km.",
-          "Že světlo lze ve skle zesilovat pouze elektrickými regenerátory každých 100 m."
+          "Jednovidové vlákno má v pásmu 850 nm útlum pod 0,01 dB/km.",
+          "Světlo ve skle vyžaduje elektrické opakovače každých 100 m.",
+          "Útlum způsobují nečistoty; praktická hranice je 20 dB/km.",
+          "Postačuje plastové jádro bez pláště s útlumem do 1000 dB/km."
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Charles Kao (Nobelova cena za fyziku 2009) v roce 1966 prokázal, že za vysoký útlum tehdejších skel (1000 dB/km) mohou nečistoty, a stanovil hranici použitelnosti 20 dB/km, které dosáhla firma Corning v roce 1970.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16772,12 +16772,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Čím se vyznačuje optická modulace PAM4 oproti základní modulaci OOK / NRZ?",
         "options": [
-          "Využívá pouze dvě úrovně jasu, ale zdvojnásobuje frekvenci nosného laseru.",
-          "Využívá čtyři úrovně jasu (2 bity na symbol), čímž zdvojnásobuje přenosovou rychlost při stejné šířce pásma (typicky 50–200 Gb/s na kanál).",
-          "Mění výhradně polarizaci světla bez změny intenzity a používá se jen u plastových vláken.",
-          "Je to koherentní modulace se 16 stavy fáze určená jen pro podmořské kabely nad 10 000 km."
+          "Čtyři úrovně jasu nesoucí 2 bity na jeden přenášený symbol.",
+          "Změnu polarizace světla bez jakéhokoli zásahu do intenzity.",
+          "Koherentní modulaci se 16 fázovými stavy pro velké trasy.",
+          "Dvě úrovně jasu při zdvojnásobení nosné frekvence laseru."
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "OOK/NRZ přenáší 1 bit na symbol (svítí/nesvítí), zatímco PAM4 má čtyři úrovně výkonu (2 bity na symbol), což zdvojnásobuje datovou rychlost bez nároku na dvojnásobnou šířku pásma.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16792,12 +16792,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou funkci plní v moderním optickém uzlu prvky EDFA a ROADM?",
         "options": [
-          "EDFA převádí světlo na elektrický signál a ROADM jej zpětně kóduje do NRZ.",
-          "EDFA slouží k mechanickému svařování vláken a ROADM k měření zpětného rozptylu.",
-          "EDFA opticky zesiluje všechny přítomné kanály najednou bez převodu na elektřinu; ROADM softwarově přidává nebo vyjímá konkrétní vlnové délky.",
-          "EDFA filtruje vodní pík u 1383 nm a ROADM převádí jednovidový signál na mnohovidový."
+          "EDFA filtruje pík 1383 nm; ROADM převádí SM signál na MM.",
+          "EDFA zesiluje čistě opticky; ROADM směruje vybrané vlnové délky.",
+          "EDFA převádí světlo na elektřinu; ROADM jej kóduje do NRZ.",
+          "EDFA svařuje vlákna v uzlu; ROADM měří jejich zpětný rozptyl."
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "EDFA (Erbium-Doped Fiber Amplifier) zesiluje všechny kanály najednou čistě v optické doméně bez O/E/O konverze a ROADM (Reconfigurable Optical Add-Drop Multiplexer) umožňuje softwarově vyjmout či přidat vybrané vlnové délky.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16812,12 +16812,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Proč má mnohovidové vlákno s gradientním indexem lomu mnohonásobně menší módovou disperzi než vlákno se skokovým indexem?",
         "options": [
-          "Protože má průměr jádra pouze 9 µm a vede jen jediný základní mód.",
-          "Protože pracuje výhradně na vlnové délce 1550 nm, kde disperze neexistuje.",
-          "Protože zcela pohlcuje všechny šikmé paprsky v plášti a propouští jen osový paprsek.",
-          "Protože index lomu od osy k okraji plynule klesá – paprsky na delší dráze u okraje se v prostředí s nižším n šíří rychleji, což vyrovnává dobu průchodu."
+          "Klesající n k okraji zrychluje okrajové paprsky a vyrovnává čas.",
+          "Má průměr jádra kolem 9 µm a přenáší jediný základní mód.",
+          "Pohlcuje šikmé paprsky v plášti a vede jen osový paprsek.",
+          "Pracuje v okně 1550 nm, kde disperze světla nevzniká."
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "V gradientním vlákně je n nejvyšší v ose a směrem k okraji plynule klesá. Paprsky se plynule ohýbají zpět k ose a na okrajích s nižším n letí rychleji (v = c/n), takže dorazí téměř současně s osovým paprskem.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16832,12 +16832,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Která z následujících kombinací norem a kategorií vláken je uvedena správně?",
         "options": [
-          "OM3 má jádro 50 µm, tyrkysovou barvu a B·L = 2000 MHz·km; G.657 je jednovidové vlákno odolné proti ohybu.",
-          "OM1 má jádro 50 µm, žlutou barvu a dosah 400 m na 10 Gb/s; G.652.D má vysoký vodní pík.",
-          "OM4 má jádro 9 µm, limetkovou barvu a nulovou chromatickou disperzi při 1550 nm.",
-          "OS2 je mnohovidové vnitřní vlákno s oranžovou propojkou a jádrem 62,5 µm."
+          "OM1: jádro 50 µm, žluté; G.652.D: výrazný vodní pík.",
+          "OS2: mnohovidové oranžové vlákno s jádrem 62,5 µm.",
+          "OM3: jádro 50 µm, tyrkysové; G.657: ohybově odolné SM.",
+          "OM4: jádro 9 µm, limetkové; nulová disperze při 1550 nm."
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "OM3 (50 µm, tyrkysová) nabízí efektivní modální šířku pásma 2000 MHz·km (dosah 300 m při 10 Gb/s) a G.657 označuje ohybově odolná jednovidová vlákna pro FTTH a budovy (poloměr ohybu 5–10 mm).",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16852,12 +16852,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Do optického vlákna délky L = 20 km vstupuje výkon P_vst = 1 mW a na výstupu je naměřen výkon P_výst = 0,4 mW. Jaký je přibližný měrný útlum α tohoto vlákna?",
         "options": [
+          "3,98 dB/km",
           "0,40 dB/km",
           "0,20 dB/km",
-          "3,98 dB/km",
           "0,02 dB/km"
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Celkový útlum je 10·log₁₀(1 / 0,4) ≈ 3,98 dB. Po vydělení délkou L = 20 km získáme měrný útlum α = 3,98 / 20 ≈ 0,20 dB/km.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16872,12 +16872,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Které tvrzení přesně vystihuje rozdíl mezi útlumem a disperzí v optickém vlákně?",
         "options": [
-          "Disperze snižuje pouze výkon signálu a lze ji odstranit zařazením optického zesilovače EDFA.",
-          "Útlum omezuje maximální přenosovou rychlost, zatímco disperze omezuje pouze maximální délku trasy.",
-          "Útlum zmenšuje impulzy a omezuje vzdálenost (lze jej vyrovnat zesílením), kdežto disperze impulzy rozmazává, omezuje rychlost a zesílením ji odstranit nelze.",
-          "V jednovidových vláknech při 1550 nm neexistuje ani útlum, ani žádný druh disperze."
+          "Disperze snižuje výkon a lze ji vykompenzovat zesilovačem EDFA.",
+          "U jednovidových vláken na 1550 nm se útlum ani disperze neuplatňují.",
+          "Útlum omezuje rychlost přenosu, disperze pouze dosah optické trasy.",
+          "Útlum zmenšuje amplitudu, disperze rozmazává impulzy a omezuje rychlost."
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Zesilovač obnoví amplitudu zeslabeného signálu (řeší útlum), ale již časově rozmazané a překrývající se impulzy (disperze / ISI) zesílením nezúží.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16892,12 +16892,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Standardní jednovidové vlákno má na vlnové délce 1550 nm koeficient chromatické disperze D = 17 ps/(nm·km). Jaké bude časové rozšíření impulzu Δτ na trase délky L = 80 km při použití zdroje se spektrální šířkou Δλ = 0,1 nm?",
         "options": [
-          "1,36 ps",
           "13,6 ps",
+          "136 ps",
           "1360 ps",
-          "136 ps"
+          "1,36 ps"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Podle vztahu Δτ = D · Δλ · L = 17 · 0,1 · 80 = 136 ps. Pro přenos 10 Gb/s (kde jeden bit trvá 100 ps) je toto rozšíření již příliš velké.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16912,12 +16912,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Mnohovidové vlákno OM3 má garantovaný součin šířky pásma a délky B·L = 2000 MHz·km. Jakou šířku pásma B nabídne toto vlákno na trase dlouhé 300 m?",
         "options": [
-          "přibližně 6,7 GHz",
           "přibližně 0,6 GHz",
-          "přibližně 2,0 GHz",
-          "přibližně 60 GHz"
+          "přibližně 6,7 GHz",
+          "přibližně 60 GHz",
+          "přibližně 2,0 GHz"
         ],
-        "correct": 0,
+        "correct": 1,
         "explanation": "Ze vztahu B = (B · L) / L = 2000 MHz·km / 0,3 km = 6667 MHz ≈ 6,7 GHz.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16932,12 +16932,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co způsobuje tzv. vodní pík v útlumové křivce křemenného vlákna kolem vlnové délky 1383 nm?",
         "options": [
-          "Rayleighův rozptyl na krystalických zrnech oxidu germaničitého.",
-          "Absorpce na stopových nečistotách hydroxylových iontů OH⁻ zachycených ve skle.",
-          "Vlastní infračervená absorpce vyvolaná vibracemi vazeb Si–O.",
-          "Mikroohyby kabelu způsobené zamrznutím gelu v sekundární trubičce."
+          "Infračervená absorpce vibracemi vazeb Si–O v skle.",
+          "Rayleighův rozptyl na zrnech oxidu germaničitého.",
+          "Absorpce na nečistotách hydroxylových iontů OH⁻.",
+          "Mikroohyby kabelu způsobené tuhnutím gelu v trubičce."
         ],
-        "correct": 1,
+        "correct": 2,
         "explanation": "Stopy vody ve formě iontů OH⁻ způsobují silný absorpční pík u 1383 nm (a menší u 1240 a 950 nm). Moderní vlákna G.652.D mají tento vodní pík potlačený.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16953,11 +16953,11 @@ window.MT_TOPICS = [
         "question": "Jak závisí Rayleighův rozptyl α_R na vlnové délce λ a kolikrát je přibližně silnější při 850 nm oproti 1550 nm?",
         "options": [
           "α_R ~ 1/λ; při 850 nm je přibližně 1,8× silnější.",
+          "α_R ~ λ⁴; při 850 nm je přibližně 11× slabší.",
           "α_R ~ 1/λ²; při 850 nm je přibližně 3,3× silnější.",
-          "α_R ~ 1/λ⁴; při 850 nm je přibližně 11× silnější.",
-          "α_R ~ λ⁴; při 850 nm je přibližně 11× slabší."
+          "α_R ~ 1/λ⁴; při 850 nm je přibližně 11× silnější."
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Rayleighův rozptyl klesá se čtvrtou mocninou vlnové délky (α_R ~ 1/λ⁴). Poměr činí (1550 / 850)⁴ ≈ 11, což vysvětluje výrazně vyšší útlum prvního okna (850 nm).",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -16972,10 +16972,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který jev spolehlivě odhalí porovnávací měření útlumu optické trasy na 1310 nm a 1550 nm, jestliže je útlum při 1550 nm výrazně vyšší než při 1310 nm?",
         "options": [
-          "Zvýšený Rayleighův rozptyl v důsledku stárnutí preformy.",
-          "Přítomnost vodního píku OH⁻ u vlákna G.652.D.",
-          "Použití konektoru LC místo konektoru SC na straně přijímače.",
-          "Ostrý ohyb vlákna (makroohyb nebo mikroohyb), protože 1550 nm je na ohyb citlivější než 1310 nm."
+          "Záměnu konektoru LC za konektor SC na straně přijímače.",
+          "Zvýšený Rayleighův rozptyl vlivem stárnutí preformy.",
+          "Silný vodní pík iontů OH⁻ u staršího typu vlákna.",
+          "Ohybové ztráty, neboť 1550 nm je na ohyb citlivější."
         ],
         "correct": 3,
         "explanation": "U zdravého vlákna je útlum nižší na 1550 nm (0,2 dB/km) než na 1310 nm (0,35 dB/km). Obrácený poměr s výrazně vyšším útlumem při 1550 nm je typickým znakem ohybových ztrát.",
@@ -16992,10 +16992,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký je hlavní rozdíl mezi optickými konektory s broušením UPC a APC?",
         "options": [
-          "UPC (modrá) má kolmé čelo se zpětným odrazem < −50 dB; APC (zelená) má čelo zkosené pod 8° se zpětným odrazem < −60 dB a nikdy se nesmí spojovat navzájem.",
-          "UPC (zelená) je pro vícevidová vlákna a APC (modrá) výhradně pro plastová vlákna POF.",
-          "UPC má feruli 2,5 mm (SC) a APC označuje výhradně feruli 1,25 mm (LC).",
-          "UPC a APC se liší jen barvou krytky a lze je bez jakékoli ztráty libovolně propojovat."
+          "UPC: modrý, kolmé čelo, odraz < −50 dB; APC: zelený, 8°.",
+          "UPC a APC se liší pouze barvou krytky a lze je míchat.",
+          "UPC: zelený pro MM vlákna; APC: modrý pro plastová POF.",
+          "UPC: ferule 2,5 mm u SC; APC: ferule 1,25 mm u LC."
         ],
         "correct": 0,
         "explanation": "Zkosení čela o 8° u zeleného konektoru APC odkloní odražené světlo do pláště, takže zpětný odraz klesne pod −60 dB (vhodné pro FTTH a kabelovou TV). Spojení UPC a APC způsobí velkou ztrátu a poškození čel.",
@@ -17012,12 +17012,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "V čem se liší lavinová fotodioda (APD) od běžné PIN fotodiody při O/E převodu?",
         "options": [
-          "APD pracuje pouze na 850 nm, zatímco PIN pouze na 1550 nm.",
-          "APD má vnitřní zesílení, je o 5–10 dB citlivější (−28 až −34 dBm), ale vyžaduje vyšší napětí a je dražší.",
-          "APD je o 5–10 dB méně citlivá než PIN, ale nevyžaduje žádné napájecí napětí.",
-          "APD slouží jako vysílač v systémech DWDM, zatímco PIN jako přijímač v systémech CWDM."
+          "APD pracuje na 850 nm, zatímco PIN na 1550 nm.",
+          "APD slouží jako vysílač DWDM, PIN jako přijímač CWDM.",
+          "APD je méně citlivá, ale nevyžaduje napájecí napětí.",
+          "APD má vnitřní zesílení, je citlivější a dražší."
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "PIN fotodioda je jednoduchá, levná a rychlá (citlivost −18 až −26 dBm). Lavinová APD využívá vnitřní lavinové zesílení, dosahuje citlivosti −28 až −34 dBm, ale potřebuje vyšší napětí a je dražší.",
         "ref": {
           "file": "12. Optická vlákna.pdf",
@@ -17908,12 +17908,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Kdo v roce 1917 teoreticky předpověděl stimulovanou emisi a kdo v roce 1960 sestrojil první rubínový laser?",
         "options": [
-          "Albert Einstein (1917) a Theodore Maiman (1960)",
           "Charles Townes (1917) a Nikolaj Basov (1960)",
           "Theodore Maiman (1917) a Albert Einstein (1960)",
+          "Albert Einstein (1917) a Theodore Maiman (1960)",
           "Alexandr Prochorov (1917) a Charles Townes (1960)"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Stimulovanou emisi předpověděl A. Einstein v roce 1917, mikrovlnný MASER vznikl v roce 1954 (Townes, Basov, Prochorov) a první rubínový laser (694 nm) zprovoznil T. Maiman v roce 1960.",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -17930,8 +17930,8 @@ window.MT_TOPICS = [
         "options": [
           "Vlnová délka se prodlouží a frekvence klesne",
           "Vlnová délka se zkrátí a frekvence zůstane stejná",
-          "Obě veličiny zůstanou nezměněny",
-          "Frekvence se zvýší a vlnová délka zůstane stejná"
+          "Frekvence se zvýší a vlnová délka zůstane stejná",
+          "Obě veličiny zůstanou nezměněny"
         ],
         "correct": 1,
         "explanation": "Rychlost šíření v látce klesá na v = c / n; při vstupu do prostředí se zkracuje vlnová délka λ, zatímco frekvence f zůstává zachována.",
@@ -17948,12 +17948,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou přibližnou energii má jeden foton červeného laserového světla o vlnové délce λ = 650 nm?",
         "options": [
-          "0,65 eV",
-          "1,91 eV",
           "3,06 eV",
-          "4,61 eV"
+          "0,65 eV",
+          "4,61 eV",
+          "1,91 eV"
         ],
-        "correct": 1,
+        "correct": 3,
         "explanation": "Ze vztahu E = h · c / λ dostaneme E ≈ 3,06 · 10⁻¹⁹ J, což po vydělení nábojem elektronu (1 eV ≈ 1,602 · 10⁻¹⁹ J) dává přibližně 1,91 eV.",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -17968,12 +17968,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Které tvrzení o vlastnostech laserového záření je správné?",
         "options": [
-          "Laserové světlo je absolutně monochromatické i při femtosekundových pulzech",
-          "Časová koherence laseru je nekonečná pro libovolný rozdíl optických drah",
-          "Kratší (transformačně omezený) laserový pulz vyžaduje širší spektrum",
-          "Divergence svazku se s přibývajícími příčnými módy zmenšuje"
+          "Divergence svazku se s vyššími příčnými módy snižuje",
+          "Kratší transformačně omezený pulz vyžaduje širší spektrum",
+          "Laserové světlo je plně monochromatické i v fs pulzech",
+          "Časová koherence je nekonečná pro libovolnou dráhu"
         ],
-        "correct": 2,
+        "correct": 1,
         "explanation": "Monochromatičnost ani koherence nejsou absolutní; kratší transformačně omezený pulz vyžaduje širší spektrum a příčné módy divergenci naopak zvětšují.",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -17988,12 +17988,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je přibližná šířka laserové stopy ve vzdálenosti L = 100 m, má-li svazek divergenci θ = 1 mrad (při zanedbání počátečního průměru)?",
         "options": [
-          "1 mm",
+          "1 m",
           "1 cm",
-          "10 cm (0,1 m)",
-          "1 m"
+          "1 mm",
+          "10 cm"
         ],
-        "correct": 2,
+        "correct": 3,
         "explanation": "Podle vztahu Δd ≈ θ · L vychází Δd ≈ 0,001 rad · 100 m = 0,1 m (10 cm).",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -18008,10 +18008,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Co vznikne při stimulované emisi vyvolané jedním dopadajícím fotonem na excitovaný atom?",
         "options": [
-          "Jeden foton s dvojnásobnou energií",
-          "Dva fotony se shodnou frekvencí, směrem i polarizací",
           "Jeden foton letící náhodným směrem s náhodnou fází",
-          "Excitovaný atom přejde na ještě vyšší energetickou hladinu"
+          "Dva fotony se shodnou frekvencí, směrem i polarizací",
+          "Excitovaný atom přejde na ještě vyšší energetickou hladinu",
+          "Jeden foton s dvojnásobnou energií"
         ],
         "correct": 1,
         "explanation": "Při stimulované emisi původní foton vyvolá přechod atomu dolů a vyzáří se druhý foton jako jeho kopie – dva stejné fotony se shodnou frekvencí, směrem i polarizací.",
@@ -18028,12 +18028,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaký stav musí nastat v aktivním prostředí, aby látka světlo zesilovala místo jeho zeslabování?",
         "options": [
+          "N_2 > N_1 (inverze populace)",
           "N_1 > N_2 (většina atomů v základním stavu)",
           "N_2 = 0 (úplné vyprázdnění horní hladiny)",
-          "N_1 = N_2 (vyrovnání populací)",
-          "N_2 > N_1 (inverze populace)"
+          "N_1 = N_2 (vyrovnání populací)"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Světlo se zesiluje při inverzi populace (N_2 > N_1), kdy je v horním stavu více atomů než v dolním a stimulovaná emise převládne nad absorpcí.",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -18048,12 +18048,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Který typ laseru je typickým zástupcem tříhladinového systému?",
         "options": [
-          "Nd:YAG laser",
-          "CO₂ laser",
           "He-Ne laser",
-          "Rubínový laser"
+          "Rubínový laser",
+          "CO₂ laser",
+          "Nd:YAG laser"
         ],
-        "correct": 3,
+        "correct": 1,
         "explanation": "Rubínový laser je klasickým příkladem tříhladinového systému (laserový přechod končí na základní hladině E_1), zatímco Nd:YAG, He-Ne a CO₂ jsou systémy čtyřhladinové.",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -18068,12 +18068,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Zhruba o kolik řádů déle setrvává atom na metastabilní hladině (~1 ms) oproti běžnému excitovanému stavu (~10 ns)?",
         "options": [
-          "10krát déle",
-          "1 000krát déle",
           "100 000krát déle",
-          "10 000 000krát déle"
+          "1 000krát déle",
+          "10 000 000krát déle",
+          "10krát déle"
         ],
-        "correct": 2,
+        "correct": 0,
         "explanation": "Běžná doba života excitovaného stavu je ~10⁻⁸ s (10 ns), zatímco na metastabilní hladině atom setrvá ~10⁻³ s (1 ms), tedy 100 000krát déle.",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -18088,12 +18088,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká podmínka platí pro délku L lineárního optického rezonátoru (ve vakuu) a podélný mód řádu q?",
         "options": [
-          "L = q · λ / 2",
           "L = q · λ",
           "L = q · λ / 4",
-          "L = 2 · q · λ"
+          "L = 2 · q · λ",
+          "L = q · λ / 2"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Protiběžné vlny vytvářejí stojatou vlnu tehdy, když se na délku dutiny L vejde celočíselný počet půlvln: L = q · λ / 2.",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -18108,12 +18108,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Pulzní laser vyzařuje obdélníkové pulzy o energii E_p = 1 mJ, délce τ = 10 ns a opakovací frekvenci f = 1 kHz. Jaký je jeho špičkový a střední výkon?",
         "options": [
-          "P_š = 1 kW, P_stř = 100 W",
           "P_š = 100 kW, P_stř = 1 W",
-          "P_š = 10 MW, P_stř = 10 mW",
-          "P_š = 100 W, P_stř = 1 kW"
+          "P_š = 100 W, P_stř = 1 kW",
+          "P_š = 1 kW, P_stř = 100 W",
+          "P_š = 10 MW, P_stř = 10 mW"
         ],
-        "correct": 1,
+        "correct": 0,
         "explanation": "Špičkový výkon P_š = E_p / τ = 10⁻³ J / (10 · 10⁻⁹ s) = 100 kW; střední výkon P_stř = E_p · f = 10⁻³ J · 1000 Hz = 1 W.",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -18128,12 +18128,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Která metoda generace krátkých pulzů nejprve potlačí oscilace vysokými ztrátami a po akumulaci excitací ztráty rychle sníží, čímž vznikne ns pulz o výkonu MW?",
         "options": [
-          "Modulace čerpacího proudu",
-          "Synchronizace podélných módů",
+          "Q-spínání",
+          "Modulace proudu",
           "Optické chlazení",
-          "Q-spínání (Q-switching)"
+          "Synchronizace módů"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Q-spínání nejprve zavede vysoké ztráty pro akumulaci energie v aktivním prostředí a jejich náhlým snížením uvolní intenzivní nanosekundový pulz.",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -18149,9 +18149,9 @@ window.MT_TOPICS = [
         "question": "Které dva typy laserů dosahují nejvyšší celkové účinnosti přeměny elektrického příkonu na optický výkon?",
         "options": [
           "He-Ne (0,1 %) a rubínový laser",
-          "Laserová dioda (30–70 %) a vláknový laser (30–50 %)",
-          "Nd:YAG čerpaný výbojkou (1–3 %) a He-Ne",
-          "Excimerový a barvivový laser"
+          "Laserová dioda a vláknový laser",
+          "Excimerový a barvivový laser",
+          "Výbojkový Nd:YAG a He-Ne laser"
         ],
         "correct": 1,
         "explanation": "Nejvyšší celkovou účinnost mají polovodičové laserové diody (30–70 %) a vláknové lasery (30–50 %).",
@@ -18168,12 +18168,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou funkci plní v nelineárním krystalu u laseru Nd:YAG generování druhé harmonické (SHG)?",
         "options": [
-          "Převádí záření 1064 nm na zelené světlo 532 nm (zdvojení frekvence)",
-          "Zvyšuje vlnovou délku z 1064 nm na 10,6 µm",
-          "Slouží k chlazení krystalu Peltierovým článkem",
-          "Nahrazuje výstupní polopropustné zrcadlo v He-Ne laseru"
+          "Chladí aktivní krystal Peltierovým článkem",
+          "Převádí 1064 nm na vzdálené IR 10,6 µm",
+          "Převádí 1064 nm na zelené světlo 532 nm",
+          "Nahrazuje polopropustné zrcadlo v He-Ne laseru"
         ],
-        "correct": 0,
+        "correct": 2,
         "explanation": "Generování druhé harmonické (SHG) v nelineárním krystalu při fázovém přizpůsobení převádí část infračerveného záření 1064 nm na poloviční vlnovou délku 532 nm (zelené světlo).",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -18188,10 +18188,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Která z následujících nevýhod je typická pro hranové polovodičové laserové diody?",
         "options": [
-          "Nemožnost přímé proudové modulace",
-          "Celková účinnost pod 1 %",
-          "Rozdílná (asymetrická) divergence svazku v obou osách a citlivost na ESD",
-          "Nutnost vodního chlazení chillerem i při výkonech pod 5 mW"
+          "Velmi nízká účinnost přeměny pod hranicí 1 %",
+          "Nutnost vodního chlazení i pod výkonem 5 mW",
+          "Asymetrická divergence svazku a citlivost na ESD",
+          "Nemožnost provádět přímou proudovou modulaci"
         ],
         "correct": 2,
         "explanation": "Hranové laserové diody mají eliptický svazek s rozdílnou divergencí v obou osách, teplotní závislost λ a prahu a vyžadují ochranu proti proudovým špičkám a ESD.",
@@ -18208,10 +18208,10 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Která vlnová délka z níže uvedených dokáže projít oční optikou až na sítnici, ale nevyvolává ochrannou averzní reakci na jas?",
         "options": [
+          "10,6 µm (CO₂)",
           "193 nm (excimer ArF)",
-          "532 nm (zelený DPSS)",
           "1064 nm (Nd:YAG)",
-          "10,6 µm (CO₂)"
+          "532 nm (zelený DPSS)"
         ],
         "correct": 2,
         "explanation": "Záření 1064 nm leží v oblasti IR-A (780–1400 nm), takže dopadá na sítnici a čočku, ale lidské oko jej nevnímá a neaktivuje mrkací reflex; 193 nm a 10,6 µm pohlcuje rohovka.",
@@ -18228,12 +18228,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jaká je orientační horní mez výkonu pro viditelný kontinuální (CW) laser třídy 2 a třídy 3B podle ČSN EN 60825-1?",
         "options": [
+          "Třída 2 do 1 mW; třída 3B do 500 mW",
           "Třída 2 do 0,1 mW; třída 3B do 5 mW",
-          "Třída 2 do 5 mW; třída 3B do 50 mW",
           "Třída 2 do 1 mW; třída 3B do 50 mW",
-          "Třída 2 do 1 mW; třída 3B do 500 mW"
+          "Třída 2 do 5 mW; třída 3B do 50 mW"
         ],
-        "correct": 3,
+        "correct": 0,
         "explanation": "Orientační meze pro viditelný CW laser jsou: třída 2 do 1 mW, třída 3R do 5 mW, třída 3B do 500 mW a třída 4 nad 500 mW.",
         "ref": {
           "file": "13. Lasery.pdf",
@@ -18248,12 +18248,12 @@ window.MT_TOPICS = [
         "source": "PDF",
         "question": "Jakou propustnost má ochranný filtr laserových brýlí s optickou hustotou OD = 5?",
         "options": [
-          "10⁻⁵ (tj. 0,001 %)",
-          "5 %",
-          "10⁻³ (tj. 0,1 %)",
-          "2 · 10⁻¹ (tj. 20 %)"
+          "2·10⁻¹ (20 %)",
+          "10⁻³ (0,10 %)",
+          "5·10⁻² (5,0 %)",
+          "10⁻⁵ (0,001 %)"
         ],
-        "correct": 0,
+        "correct": 3,
         "explanation": "Optická hustota OD = 5 odpovídá zeslabení na propustnost 10⁻⁵ (s tím, že samotná OD ještě nezaručuje vhodnost brýlí pro danou vlnovou délku a výkon).",
         "ref": {
           "file": "13. Lasery.pdf",
